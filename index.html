@@ -16,6 +16,8 @@ main{padding-top:28px!important;padding-bottom:40px!important}.hero{position:rel
 .tabs{display:flex;gap:7px;margin:22px 0;border-bottom:1px solid var(--line);overflow:auto}.tab{padding:12px 16px;border:0;background:transparent;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent;font-weight:650}.tab[aria-current]{border-color:var(--teal);color:var(--teal)}
 .grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-head h2,.panel-head p{margin:0}.panel-head p{margin-top:5px}h2{font-size:24px;letter-spacing:-.045em;margin:0 0 13px}h3{font-size:17px;margin:0}.muted,small{color:var(--muted)}small,.sub{font-size:14px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{background:#eef6f2;border-radius:14px;padding:12px 10px;min-width:0}.metric-title{font-size:13px;font-weight:650}.metric-value{font-size:clamp(22px,4vw,33px);font-weight:740;letter-spacing:-.06em;display:block;margin:3px 0}.metric small{font-size:12px}.curve{height:4px;background:#d5e8df;border-radius:5px;margin-top:10px}.curve::before{content:"";display:block;width:35%;height:100%;background:#63a58d;border-radius:5px}.empty{color:var(--muted);margin:8px 0}.primary,.secondary,.text-btn{border-radius:12px;border:1px solid transparent;padding:10px 14px;min-height:44px;font-weight:700}.primary{background:var(--teal);color:white}.primary:hover{background:#084f3e}.secondary{background:white;border-color:var(--line);color:var(--ink)}.text-btn{background:transparent;color:var(--teal);padding-inline:7px}.measure-action{margin-top:15px;width:100%}.dose{background:#e2f2e9}.dose .panel-head{margin-bottom:15px}.dose p{margin:0}.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--line);flex-wrap:wrap}.row:first-child{border-top:0}.row p{margin:3px 0}.journal{margin-top:20px}.stack{display:grid;gap:13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;font-size:14px;font-weight:650;min-width:0}.field .muted{font-weight:400}input,select,textarea{width:100%;min-width:0;border:1px solid #b7cdc5;border-radius:10px;background:#fff;color:var(--ink);padding:10px 11px;min-height:44px}textarea{resize:vertical} .result{padding:13px 14px;background:#fff;border-radius:12px;border:1px solid var(--line);overflow-wrap:anywhere}.result:empty{display:none}.result strong{display:block;font-size:23px}.status{display:block;min-height:1em;color:var(--teal);margin-top:10px;font-size:14px}.foot{margin-top:21px;font-size:14px;color:var(--muted)}dialog{border:1px solid var(--line);border-radius:22px;padding:23px;width:min(520px,calc(100% - 24px));color:var(--ink);max-height:90dvh;overflow:auto}dialog::backdrop{background:#0d2827aa}.actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}.check{display:flex;align-items:flex-start;gap:9px;font-size:14px}.check input{width:18px;min-height:18px;margin:2px 0;flex:none}.notice{color:#734913;background:#fff4dd;border-radius:9px;padding:8px 10px;font-size:13px;margin:15px 0 0}
 .top-controls{display:flex;align-items:center;gap:14px}.language{display:flex;align-items:center;gap:7px;font-size:14px}.language select{width:auto;min-height:38px;padding:5px 8px}.check-status{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px;color:#d6eee1}.check-due{padding:3px 8px;background:#ffecbf;color:#3f2c11;border-radius:7px;font-weight:700}
+.backup-action[disabled]{opacity:.55;cursor:default}.backup-summary{margin:0;overflow-wrap:anywhere}.backup-settings[hidden],.backup-settings [hidden]{display:none}.backup-settings .notice{margin:0}
+.product-rule-fields{border:0;margin:0;padding:0;min-width:0}.product-rule-fields[hidden]{display:none}
 @media(max-width:540px){.top-controls .local,.language span{display:none}} 
 @media(max-width:720px){.shell{padding-inline:15px}.top .shell{min-height:62px}main{padding-top:16px!important}.hero{padding:23px 20px;grid-template-columns:1fr;gap:14px;border-radius:20px}.hero select{width:auto;min-width:170px}.grid{grid-template-columns:1fr;gap:14px}.panel{padding:17px;border-radius:18px}.tabs{margin:15px 0;gap:0}.tab{padding-inline:12px}.journal{margin-top:14px}.metric{padding-inline:8px}.metric-title{font-size:12px}}
 </style>
@@ -24,7 +26,7 @@ main{padding-top:28px!important;padding-bottom:40px!important}.hero{position:rel
 <header class="top"><div class="shell"><div class="brand"><span class="brand-mark" aria-hidden="true">≋</span>Spa local</div><div class="top-controls"><label class="language"><span data-i18n="Langue">Langue</span><select id="language" data-i18n-aria="Langue" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option><option value="nb">Norsk</option></select></label><div class="local" data-i18n="Données sur cet appareil">Données sur cet appareil</div></div></div></header>
 <main class="shell">
 <section class="hero"><div><div class="eyebrow" data-i18n="Carnet d’entretien">Carnet d’entretien</div><h1 id="spa-title"></h1><p id="spa-volume"></p><div id="last-check" class="check-status"></div></div><select id="spa-switch" data-i18n-aria="Jacuzzi actif" aria-label="Jacuzzi actif"></select></section>
-<nav class="tabs" data-i18n-aria="Sections" aria-label="Sections"><button class="tab" data-tab="home" data-i18n="Aujourd’hui">Aujourd’hui</button><button class="tab" data-tab="journal" data-i18n="Journal">Journal</button><button class="tab" data-tab="products" data-i18n="Produits">Produits</button><button class="tab" data-tab="spas" data-i18n="Jacuzzis">Jacuzzis</button></nav>
+<nav class="tabs" data-i18n-aria="Sections" aria-label="Sections"><button class="tab" data-tab="home" data-i18n="Aujourd’hui">Aujourd’hui</button><button class="tab" data-tab="journal" data-i18n="Journal">Journal</button><button class="tab" data-tab="products" data-i18n="Produits">Produits</button><button class="tab" data-tab="spas" data-i18n="Jacuzzis">Jacuzzis</button><button class="tab" data-tab="backup" data-i18n="Sauvegarde">Sauvegarde</button></nav>
 <div id="screen"></div>
 <div id="status" class="status" role="status"></div>
 <div class="foot" data-i18n="Maquette · Stockage dans ce navigateur">Maquette · Stockage dans ce navigateur</div>
@@ -39,7 +41,9 @@ const metrics = {
 };
 const key = 'spa-local-v1';
 const $ = selector => document.querySelector(selector);
-const initial = {locale:'fr',active:'home-spa',spas:[{id:'home-spa',name:"Jacuzzi maison",defaultName:true,volume:1500}],products:[],journal:[]};
+const uid = () => globalThis.crypto?.randomUUID?.() ?? String(Date.now()) + Math.random().toString(36).slice(2);
+const initialSpaId = uid();
+const initial = {locale:'fr',active:initialSpaId,spas:[{id:initialSpaId,name:"Jacuzzi maison",defaultName:true,volume:1500}],products:[],journal:[]};
 let state = structuredClone(initial);
 let storageAvailable = true;
 try {
@@ -47,13 +51,67 @@ try {
   if (saved) {
     state = {...initial,...JSON.parse(saved)};
     const original = state.spas.find(item => item.id === 'home-spa');
-    if (original?.name === 'Jacuzzi maison' && original.defaultName === undefined) original.defaultName = true;
+    if (original) {
+      original.id = uid();
+      if (original.name === 'Jacuzzi maison' && original.defaultName === undefined) original.defaultName = true;
+      if (state.active === 'home-spa') state.active = original.id;
+      for (const entry of state.journal) {
+        if (entry.spa === 'home-spa') entry.spa = original.id;
+      }
+    }
   }
   localStorage.setItem(key, JSON.stringify(state));
 } catch { storageAvailable = false; }
 let tab = 'home';
 let submitEdit;
 const dictionary = {
+  "Règle de dosage": ["Dosing rule", "Doseringsregel"],
+  "Selon une mesure": ["Based on a reading", "Basert på en måling"],
+  "Dose fixe": ["Fixed dose", "Fast dose"],
+  "Selon le nombre de baigneurs": ["Based on bather count", "Basert på antall badende"],
+  "Nombre de baigneurs": ["Number of bathers", "Antall badende"],
+  "Baigneurs pour cette dose de référence": ["Bathers for this reference dose", "Antall badende for denne dosen"],
+  "Dose d’entretien sans baignade (si indiquée)": ["Maintenance dose with no bathers (if specified)", "Vedlikeholdsdose uten bading (hvis oppgitt)"],
+  "Configure une dose d’entretien sur la fiche du produit pour calculer une dose sans baignade.": ["Set a maintenance dose in the product settings to calculate a dose with no bathers.", "Angi en vedlikeholdsdose i produktinnstillingene for å beregne dosering uten bading."],
+  "Volume de référence (L, si indiqué)": ["Reference volume (L, if specified)", "Referansevolum (L, hvis oppgitt)"],
+  "Dose maximale par ajout (si indiquée)": ["Maximum per addition (if specified)", "Maksimal dose per tilsetning (hvis oppgitt)"],
+  "L’étiquette autorise le calcul selon la règle saisie.": ["The label supports calculation using the rule entered.", "Etiketten tillater beregning etter regelen som er lagt inn."],
+  "Après chaque baignade": ["After each use", "Etter hver bading"],
+  "Délai maximal entre deux ajouts (jours)": ["Maximum time between doses (days)", "Maksimal tid mellom doser (dager)"],
+  "Traitements et baignades": ["Treatments and use", "Behandlinger og bading"],
+  "Noter une baignade": ["Log a hot tub session", "Registrer bading"],
+  "Baignade": ["Hot tub session", "Bading"],
+  "Baignade enregistrée.": ["Session saved.", "Bading registrert."],
+  "À faire après la baignade": ["Due after use", "På tide etter bading"],
+  "Traitement à faire": ["Treatment due", "På tide med behandling"],
+  "Dernier ajout": ["Last dose", "Siste tilsetning"],
+  "Prochain ajout au plus tard": ["Next dose due by", "Neste dose senest"],
+  "Aucun ajout enregistré": ["No dose logged", "Ingen tilsetning registrert"],
+  "Estimation d’après la règle saisie. Suis les consignes de l’étiquette avant tout ajout.": ["Estimate based on the rule entered. Follow the label instructions before adding the product.", "Estimat basert på regelen som er lagt inn. Følg instruksjonene på etiketten før tilsetning."],
+  "Sauvegarde": ["Backup", "Sikkerhetskopi"],
+  "Exporter une sauvegarde": ["Export a backup", "Eksporter sikkerhetskopi"],
+  "Importer une sauvegarde": ["Import a backup", "Importer sikkerhetskopi"],
+  "Jacuzzis, produits et langue.": ["Hot tubs, products and language.", "Boblebad, produkter og språk."],
+  "Inclure l’historique": ["Include history", "Ta med historikk"],
+  "Télécharger le fichier JSON": ["Download JSON file", "Last ned JSON-fil"],
+  "Fichier de sauvegarde": ["Backup file", "Sikkerhetskopifil"],
+  "Choisis un fichier JSON exporté par Spa local.": ["Choose a JSON file exported from Spa local.", "Velg en JSON-fil eksportert fra Spa local."],
+  "Version du format": ["Format version", "Formatversjon"],
+  "Entrées du journal": ["Log entries", "Loggoppføringer"],
+  "Historique absent": ["No history in file", "Ingen historikk i filen"],
+  "Mode d’import": ["Import mode", "Importmåte"],
+  "Ajouter les éléments manquants": ["Add missing items", "Legg til manglende elementer"],
+  "Remplacer les données locales": ["Replace local data", "Erstatt lokale data"],
+  "Tes réglages restent prioritaires pour les éléments déjà présents. Les entrées identiques du journal sont importées une seule fois.": ["Your settings take priority for existing items. Identical log entries are imported only once.", "Dine innstillinger beholdes for eksisterende elementer. Identiske loggoppføringer importeres bare én gang."],
+  "Les jacuzzis, les produits et la langue de ce fichier remplacent les réglages locaux.": ["This file’s hot tubs, products and language replace your local settings.", "Boblebadene, produktene og språket i filen erstatter de lokale innstillingene."],
+  "Le journal du fichier remplace le journal local.": ["The file’s history replaces your local history.", "Historikken i filen erstatter den lokale historikken."],
+  "Le journal local est conservé uniquement pour les jacuzzis présents dans le fichier.": ["Local history is kept only for hot tubs present in this file.", "Lokal historikk beholdes bare for boblebad som finnes i filen."],
+  "Je confirme le remplacement.": ["I confirm the replacement.", "Jeg bekrefter at dataene skal erstattes."],
+  "Importer": ["Import", "Importer"],
+  "Sauvegarde importée.": ["Backup imported.", "Sikkerhetskopi importert."],
+  "Ce fichier n’est pas une sauvegarde Spa local valide.": ["This file is not a valid Spa local backup.", "Filen er ikke en gyldig sikkerhetskopi for Spa local."],
+  "Cette version de sauvegarde n’est pas prise en charge.": ["This backup version is not supported.", "Denne sikkerhetskopiversjonen støttes ikke."],
+  "Impossible d’enregistrer la sauvegarde. Les données locales n’ont pas été modifiées.": ["The backup could not be saved. Local data was left intact.", "Sikkerhetskopien kunne ikke lagres. Lokale data ble beholdt."],
   "Données sur cet appareil": ["Data on this device", "Data på denne enheten"],
   "Carnet d’entretien": ["Maintenance log", "Vedlikeholdslogg"],
   "Jacuzzi actif": ["Active hot tub", "Aktivt boblebad"],
@@ -154,10 +212,12 @@ const number = {format: value => new Intl.NumberFormat(locale(),{maximumFraction
 const time = {format: value => new Intl.DateTimeFormat(locale(),{dateStyle:'medium',timeStyle:'short'}).format(value)};
 const spaName = item => item.defaultName ? tr('Jacuzzi maison') : item.name;
 const units = [['mg','mg'],['g','g'],['kg','kg'],['mL','mL'],['cL','cL'],['L','L'],['tsp','Cuillère à café (tsp)'],['tbsp','Cuillère à soupe (tbsp)']];
+const productRules = {range:'Selon une mesure',fixed:'Dose fixe',people:'Selon le nombre de baigneurs'};
+const ruleFor = product => product?.rule ?? 'range';
+const wholePositive = value => Number.isSafeInteger(value) && value > 0;
 const unitLabel = code => tr(({tsp:'c. à café',tbsp:'c. à soupe'})[code] ?? code);
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
-const uid = () => globalThis.crypto?.randomUUID?.() ?? String(Date.now()) + Math.random().toString(36).slice(2);
 const spa = () => state.spas.find(item => item.id === state.active);
 const entries = () => state.journal.filter(entry => entry.spa === state.active);
 const records = () => Object.fromEntries(Object.keys(metrics).map(key => [key,entries().find(entry => entry.type === 'measure' && key in entry.values)]));
@@ -183,8 +243,11 @@ function targetRangeLabel(product) {
 function recordRow(entry) {
   const detail = entry.type === 'measure'
     ? Object.entries(entry.values).map(([key,value])=>`${tr(metrics[key].label)} ${number.format(value)}${unit(key)}`).join(' · ')
-    : `${escape(entry.name)} · ${number.format(entry.amount)} ${unitLabel(entry.unit)}`;
-  return `<div class="row"><div><h3>${entry.type === 'measure'?tr("Mesure"):tr("Ajout déclaré")}</h3><p class="sub">${detail}</p></div><small>${dateText(entry.date)}</small></div>`;
+    : entry.type === 'use'
+      ? `${tr('Nombre de baigneurs')} · ${number.format(entry.people)}`
+      : `${escape(entry.name)} · ${number.format(entry.amount)} ${unitLabel(entry.unit)}`;
+  const label = {measure:'Mesure',dose:'Ajout déclaré',use:'Baignade'}[entry.type];
+  return `<div class="row"><div><h3>${tr(label)}</h3><p class="sub">${detail}</p></div><small>${dateText(entry.date)}</small></div>`;
 }
 function journal(limit) {
   const items = entries().slice(0,limit);
@@ -206,6 +269,46 @@ function renderCheck() {
     status.append(due);
   }
 }
+function treatmentTiming(product) {
+  const history = entries();
+  const lastIndex = history.findIndex(entry=>entry.type === 'dose' && entry.productId === product.id);
+  const lastDate = lastIndex < 0 ? null : new Date(history[lastIndex].date);
+  const since = lastIndex < 0 ? history : history.slice(0,lastIndex);
+  const people = since.filter(entry=>entry.type === 'use').reduce((total,entry)=>total+entry.people,0);
+  const deadline = product.interval && lastDate ? new Date(lastDate) : null;
+  if (deadline) deadline.setDate(deadline.getDate()+product.interval);
+  const afterUse = product.afterUse && people > 0;
+  const overdue = product.interval && (!deadline || deadline.getTime() <= Date.now());
+  return {lastDate,deadline,people,due:afterUse ? 'À faire après la baignade' : overdue ? 'Traitement à faire' : ''};
+}
+
+function renderTreatments() {
+  const panel = $('#treatment-panel');
+  if (!panel) return;
+  const schedules = state.products.filter(product=>ruleFor(product)!=='range' && (product.afterUse || product.interval));
+  const content = `<div class="panel-head"><h2>${tr('Traitements et baignades')}</h2><button class="secondary" data-action="use">${tr('Noter une baignade')}</button></div>
+    ${schedules.map(product=>{
+      const {lastDate,deadline,due} = treatmentTiming(product);
+      const last = lastDate ? tr('Dernier ajout') + ' · ' + dateText(lastDate) : tr('Aucun ajout enregistré');
+      const next = deadline ? ' · ' + tr('Prochain ajout au plus tard') + ' ' + dateText(deadline) : '';
+      return `<div class="row"><div><h3>${escape(product.name)}</h3><p class="sub muted">${last}${next}</p>
+        ${due ? `<span class="check-due sub">${tr(due)}</span>` : ''}</div>
+        <button class="secondary" data-action="treatment" data-id="${product.id}">${tr('Calculer')}</button></div>`;
+    }).join('')}`;
+  if (panel.innerHTML !== content) panel.innerHTML = content;
+}
+
+function productRow(product) {
+  const rule = ruleFor(product);
+  const basis = product.volume ? ' / ' + number.format(product.volume) + ' L' : '';
+  const kind = rule === 'range'
+    ? tr(metrics[product.metric].label) + ' · ' + tr(product.direction === 'up' ? 'Augmente' : 'Diminue')
+    : tr(productRules[rule]);
+  return `<div class="row"><div><h3>${escape(product.name)}</h3><p class="sub muted">${kind} · ${number.format(product.amount)} ${unitLabel(product.unit)}${basis}</p>
+    ${rule === 'range' && product.targetMin != null ? `<p class="sub">${tr('Fourchette cible')} · ${targetRangeLabel(product)}</p>` : ''}</div>
+    <button class="secondary" data-action="product" data-id="${product.id}">${tr('Modifier')}</button></div>`;
+}
+
 function dosePanel() {
   if (!state.products.length) return `<section class="panel dose"><div class="panel-head"><h2>${tr("Calculer un dosage")}</h2></div><p class="muted">${tr("Ajoute un produit avec le dosage indiqué sur son étiquette. Le calcul utilisera le volume du jacuzzi.")}</p><button class="primary measure-action" data-action="product">${tr("Configurer un produit")}</button></section>`;
   return `<section class="panel dose"><div class="panel-head"><h2>${tr("Calculer un dosage")}</h2></div>
@@ -230,19 +333,260 @@ function render() {
   });
   const data = records();
   const screens = {
+    backup: backupScreen,
     home: () => `<div class="grid"><section class="panel"><div class="panel-head"><div><h2>${tr("Mesures de l’eau")}</h2><p class="sub muted">${tr("Dernier relevé de chaque paramètre")}</p></div></div>
     <div class="metrics">${Object.entries(metrics).map(([key,metric])=>`<div class="metric"><div class="metric-title">${tr(metric.label)}</div><span class="metric-value">${data[key]?number.format(data[key].values[key]):'–'}</span><small>${data[key] ? (metric.unit || dateText(data[key].date)) : tr("À mesurer")}</small></div>`).join('')}</div>
     <button class="primary measure-action" data-action="measure">${tr("+ Nouvelle mesure")}</button></section>${dosePanel()}</div>
+    <section id="treatment-panel" class="panel journal"></section>
     <section class="panel journal"><div class="panel-head"><h2>${tr("Activité récente")}</h2><button class="text-btn" data-tab="journal">${tr("Voir le journal")}</button></div>${journal(3)}</section>`,
     journal: () => `<section class="panel"><div class="panel-head"><h2>${tr("Journal")}</h2><button class="primary" data-action="measure">${tr("+ Mesure")}</button></div>${journal(Infinity)}</section>`,
     products: () => `<section class="panel"><div class="panel-head"><h2>${tr("Mes produits")}</h2><button class="primary" data-action="product">${tr("+ Produit")}</button></div>
-    ${state.products.length ? state.products.map(p=>`<div class="row"><div><h3>${escape(p.name)}</h3><p class="sub muted">${tr(metrics[p.metric].label)} · ${p.direction==='up'?tr("Augmente"):tr("Diminue")} · ${number.format(p.amount)} ${unitLabel(p.unit)} / ${number.format(p.volume)} L</p>${p.targetMin != null ? `<p class="sub">${tr('Fourchette cible')} · ${targetRangeLabel(p)}</p>` : ''}</div><button class="secondary" data-action="product" data-id="${p.id}">${tr("Modifier")}</button></div>`).join('') : `<p class="empty">${tr("Ajoute tes produits en recopiant les instructions de leur étiquette.")}</p>`}</section>`,
+    ${state.products.length ? state.products.map(productRow).join('') : `<p class="empty">${tr("Ajoute tes produits en recopiant les instructions de leur étiquette.")}</p>`}</section>`,
     spas: () => `<section class="panel"><div class="panel-head"><h2>${tr("Mes jacuzzis")}</h2><button class="primary" data-action="spa">${tr("+ Jacuzzi")}</button></div>
     ${state.spas.map(item=>`<div class="row"><div><h3>${escape(spaName(item))}</h3><p class="sub muted">${number.format(item.volume)} L${item.id===state.active?' · ' + tr('Jacuzzi actif'):''}</p></div><button class="secondary" data-action="spa" data-id="${item.id}">${tr("Modifier")}</button></div>`).join('')}</section>`
   };
   $('#screen').innerHTML = screens[tab]();
   if ($('#dose-form')) refreshDose();
+  renderTreatments();
+  if (tab === 'backup') setupBackupScreen();
 }
+const backupFormat = 'spa-local-backup';
+const backupVersion = 1;
+
+function backupScreen() {
+  return `<div class="grid">
+    <form class="panel stack" id="export-backup">
+      <div><h2>${tr('Exporter une sauvegarde')}</h2><p class="muted backup-summary">${tr('Jacuzzis, produits et langue.')}</p></div>
+      <label class="check"><input name="history" type="checkbox" checked>${tr('Inclure l’historique')}</label>
+      <button class="primary">${tr('Télécharger le fichier JSON')}</button>
+    </form>
+    <form class="panel stack" id="import-backup">
+      <div><h2>${tr('Importer une sauvegarde')}</h2><p class="muted backup-summary">${tr('Choisis un fichier JSON exporté par Spa local.')}</p></div>
+      <label class="field">${tr('Fichier de sauvegarde')}<input name="file" type="file" accept=".json,application/json" required></label>
+      <p class="backup-summary muted" id="backup-summary" role="status" hidden></p>
+      <div class="stack backup-settings" id="backup-settings" hidden>
+        <label class="field">${tr('Mode d’import')}<select name="mode">
+          <option value="add">${tr('Ajouter les éléments manquants')}</option>
+          <option value="replace">${tr('Remplacer les données locales')}</option>
+        </select></label>
+        <label class="check" id="backup-history"><input name="history" type="checkbox" checked>${tr('Inclure l’historique')}</label>
+        <p class="notice" id="backup-effect"></p>
+        <label class="check backup-confirm" id="backup-confirm" hidden><input name="confirm" type="checkbox">${tr('Je confirme le remplacement.')}</label>
+      </div>
+      <button class="primary backup-action" disabled>${tr('Importer')}</button>
+    </form>
+  </div>`;
+}
+
+function backupDocument(source,includeHistory) {
+  const {journal,...settings} = source;
+  return {
+    format:backupFormat,
+    version:backupVersion,
+    exportedAt:new Date().toISOString(),
+    data:includeHistory ? {...settings,journal} : settings
+  };
+}
+
+function exportBackup(includeHistory) {
+  const backup = backupDocument(state,includeHistory);
+  const blob = new Blob([JSON.stringify(backup,null,2)+'\n'],{type:'application/json'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'spa-local-' + backup.exportedAt.replace(/[:.]/g,'-') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30_000);
+}
+
+function readBackup(backup) {
+  const invalid = 'Ce fichier n’est pas une sauvegarde Spa local valide.';
+  if (!backup || backup.format !== backupFormat || !Number.isInteger(backup.version)) throw new Error(invalid);
+  switch (backup.version) {
+    case 1: return readBackupV1(backup.data);
+    default: throw new Error('Cette version de sauvegarde n’est pas prise en charge.');
+  }
+}
+
+function readBackupV1(data) {
+  const validId = value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,100}$/.test(value);
+  const validText = (value,max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
+  const validReading = (metric,value) => Number.isFinite(value) && value >= 0 && (metric !== 'ph' || value <= 14);
+  const validUnit = value => units.some(([code])=>code===value);
+  const check = valid => {
+    if (!valid) throw new Error('Ce fichier n’est pas une sauvegarde Spa local valide.');
+  };
+  check(data && ['fr','en','nb'].includes(data.locale) && Array.isArray(data.spas) && data.spas.length > 0 && Array.isArray(data.products));
+  const spas = data.spas.map(item => {
+    check(item && validId(item.id) && validText(item.name,60) && positive(item.volume));
+    const {id,name,volume,checkInterval,defaultName} = item;
+    check(checkInterval == null || (Number.isInteger(checkInterval) && checkInterval >= 1 && checkInterval <= 3650));
+    return {id,name,volume,checkInterval:checkInterval ?? null,defaultName:defaultName === true};
+  });
+  const spaIds = new Set(spas.map(item=>item.id));
+  check(spaIds.size === spas.length && spaIds.has(data.active));
+  const products = data.products.map(item => {
+    check(item && validId(item.id) && validText(item.name,80));
+    const {id,name,metric,direction,unit,amount,volume,delta,max,note,targetMin,targetMax,referencePeople,idleAmount,interval,afterUse} = item;
+    const rule = ruleFor(item);
+    check(typeof rule === 'string' && Object.hasOwn(productRules,rule) && validUnit(unit));
+    check(positive(amount) && (volume == null || positive(volume)) && (max == null || positive(max)));
+    check(note == null || (typeof note === 'string' && note.length <= 400));
+    const common = {id,name,rule,unit,amount,volume:volume ?? null,max:max ?? null,note:note ?? ''};
+    if (rule === 'range') {
+      check(typeof metric === 'string' && Object.hasOwn(metrics,metric) && ['up','down'].includes(direction));
+      check(positive(volume) && positive(delta));
+      check((targetMin == null && targetMax == null) ||
+        (validReading(metric,targetMin) && validReading(metric,targetMax) && targetMin <= targetMax));
+      return {...common,metric,direction,delta,targetMin:targetMin ?? null,targetMax:targetMax ?? null};
+    }
+    check(interval == null || (wholePositive(interval) && interval <= 3650));
+    check(afterUse == null || typeof afterUse === 'boolean');
+    if (rule === 'people') check(wholePositive(referencePeople) && (idleAmount == null || positive(idleAmount)));
+    return {...common,interval:interval ?? null,afterUse:afterUse === true,
+      ...(rule === 'people' ? {referencePeople,idleAmount:idleAmount ?? null} : {})};
+  });
+  check(new Set(products.map(item=>item.id)).size === products.length);
+  const settings = {locale:data.locale,active:data.active,spas,products};
+  if (!Object.hasOwn(data,'journal')) return settings;
+  check(Array.isArray(data.journal));
+  const journal = data.journal.map(entry => {
+    check(entry && spaIds.has(entry.spa) && typeof entry.date === 'string' && Number.isFinite(Date.parse(entry.date)));
+    check(entry.id == null || validId(entry.id));
+    const base = {type:entry.type,spa:entry.spa,date:new Date(entry.date).toISOString()};
+    if (entry.id) base.id = entry.id;
+    if (entry.type === 'measure') {
+      check(entry.values && typeof entry.values === 'object' && !Array.isArray(entry.values));
+      const values = Object.entries(entry.values);
+      check(values.length > 0 && values.every(([metric,value])=>Object.hasOwn(metrics,metric) && validReading(metric,value)));
+      return {...base,values:Object.fromEntries(values)};
+    }
+    if (entry.type === 'use') {
+      check(wholePositive(entry.people));
+      return {...base,people:entry.people};
+    }
+    check(entry.type === 'dose' && validText(entry.name,80) && validUnit(entry.unit) && positive(entry.amount));
+    check(entry.productId == null || validId(entry.productId));
+    return {...base,name:entry.name,unit:entry.unit,amount:entry.amount,
+      ...(entry.productId ? {productId:entry.productId} : {})};
+  });
+  return {...settings,journal};
+}
+
+function journalKey(entry) {
+  if (entry.id) return entry.id;
+  const detail = entry.type === 'measure'
+    ? Object.keys(metrics).map(metric=>entry.values[metric])
+    : entry.type === 'use' ? entry.people : [entry.name,entry.unit,entry.amount];
+  return JSON.stringify([entry.type,entry.spa,entry.date,detail]);
+}
+
+function addMissing(local,imported,identity) {
+  const seen = new Set(local.map(identity));
+  const combined = [...local];
+  for (const item of imported) {
+    const id = identity(item);
+    if (seen.has(id)) continue;
+    seen.add(id);
+    combined.push(item);
+  }
+  return combined;
+}
+
+function combineBackup(local,imported,mode,includeHistory) {
+  const sorted = entries => [...entries].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+  const importedJournal = includeHistory ? imported.journal : undefined;
+  if (mode === 'replace') {
+    const spaIds = new Set(imported.spas.map(item=>item.id));
+    const journal = importedJournal === undefined
+      ? local.journal.filter(entry=>spaIds.has(entry.spa))
+      : sorted(addMissing([],importedJournal,journalKey));
+    return {...imported,journal};
+  }
+  const byId = item => item.id;
+  return {...local,
+    spas:addMissing(local.spas,imported.spas,byId),
+    products:addMissing(local.products,imported.products,byId),
+    journal:importedJournal === undefined ? local.journal : sorted(addMissing(local.journal,importedJournal,journalKey))
+  };
+}
+
+function setupBackupScreen() {
+  $('#export-backup').addEventListener('submit',event=>{
+    event.preventDefault();
+    exportBackup(event.currentTarget.elements.history.checked);
+  });
+  const form = $('#import-backup');
+  const {file,mode,history,confirm} = form.elements;
+  const summary = $('#backup-summary');
+  const settings = $('#backup-settings');
+  const submit = form.querySelector('button');
+  let pending;
+  function updateImportOptions() {
+    const replacing = mode.value === 'replace';
+    $('#backup-confirm').hidden = !replacing;
+    confirm.required = replacing;
+    $('#backup-effect').textContent = replacing
+      ? tr('Les jacuzzis, les produits et la langue de ce fichier remplacent les réglages locaux.') + ' ' +
+        tr(pending?.journal && history.checked
+          ? 'Le journal du fichier remplace le journal local.'
+          : 'Le journal local est conservé uniquement pour les jacuzzis présents dans le fichier.')
+      : tr('Tes réglages restent prioritaires pour les éléments déjà présents. Les entrées identiques du journal sont importées une seule fois.');
+  }
+  file.addEventListener('change',async ()=>{
+    pending = undefined;
+    settings.hidden = summary.hidden = submit.disabled = true;
+    confirm.checked = false;
+    mode.value = 'add';
+    const selected = file.files[0];
+    if (!selected) return;
+    try {
+      const backup = JSON.parse(await selected.text());
+      if (!file.isConnected || file.files[0] !== selected) return;
+      pending = readBackup(backup);
+      const historyDetail = pending.journal ? tr('Entrées du journal') + ' ' + number.format(pending.journal.length) : tr('Historique absent');
+      summary.textContent = [
+        tr('Version du format') + ' ' + backup.version,
+        tr('Jacuzzis') + ' ' + number.format(pending.spas.length),
+        tr('Produits') + ' ' + number.format(pending.products.length),
+        historyDetail
+      ].join(' · ');
+      $('#backup-history').hidden = pending.journal === undefined;
+      history.checked = pending.journal !== undefined;
+      settings.hidden = submit.disabled = false;
+      updateImportOptions();
+    } catch (error) {
+      if (!file.isConnected || file.files[0] !== selected) return;
+      summary.textContent = tr(error.message === 'Cette version de sauvegarde n’est pas prise en charge.'
+        ? error.message : 'Ce fichier n’est pas une sauvegarde Spa local valide.');
+    }
+    summary.hidden = false;
+  });
+  mode.addEventListener('change',()=>{
+    confirm.checked = false;
+    updateImportOptions();
+  });
+  history.addEventListener('change',()=>{
+    confirm.checked = false;
+    updateImportOptions();
+  });
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if (!pending || (mode.value === 'replace' && !confirm.checked)) return;
+    const next = combineBackup(state,pending,mode.value,history.checked);
+    try { localStorage.setItem(key,JSON.stringify(next)); }
+    catch {
+      $('#status').textContent = tr('Impossible d’enregistrer la sauvegarde. Les données locales n’ont pas été modifiées.');
+      return;
+    }
+    state = next;
+    storageAvailable = true;
+    render();
+    $('#status').textContent = tr('Sauvegarde importée.');
+  });
+}
+
 function openEditor(title,fields,callback) {
   $('#editor-title').textContent = title;
   $('#editor-fields').innerHTML = fields;
@@ -270,49 +614,109 @@ function editSpa(id) {
   });
 }
 function editProduct(id) {
-  const p = state.products.find(product => product.id === id);
-  openEditor(p?tr("Modifier le produit"):tr("Ajouter un produit"),`
-    <label class="field">${tr("Nom sur l’étiquette")}<input name="name" maxlength="80" value="${escape(p?.name)}" required></label>
-    <div class="fields"><label class="field">${tr("Paramètre")}<select name="metric">${options(Object.entries(metrics).map(([key,m])=>[key,tr(m.label)]),p?.metric)}</select></label>
-    <label class="field">${tr("Effet")}<select name="direction">${options([['up',tr("Augmente")],['down',tr("Diminue")]],p?.direction)}</select></label></div>
-    <div class="fields">
-    ${numeric('targetMin',tr('Cible basse'),p?.targetMin,'0','',false)}
-    ${numeric('targetMax',tr('Cible haute'),p?.targetMax,'0','',false)}</div>
-    <div class="fields">${numeric('amount',tr("Quantité indiquée"),p?.amount,'0.0001')}
-    <label class="field">${tr("Unité")}<select name="unit">${options(units.map(([code,label])=>[code,tr(label)]),p?.unit ?? 'g')}</select></label>
-    ${numeric('volume',tr("Pour un volume de (L)"),p?.volume,'0.0001')}
-    ${numeric('delta',tr("Variation indiquée (ppm ou pH)"),p?.delta,'0.0001')}</div>
-    ${numeric('max',tr("Dose maximale par ajout pour le volume de référence, si indiquée"),p?.max,'0.0001','',false)}
-    <small>${tr("Unités à recopier telles qu’indiquées sur l’étiquette.")}</small>
-    <label class="field">${tr("Consignes de l’étiquette")} <span class="muted">${tr("Ex. circulation, délai avant une nouvelle mesure")}</span><textarea name="note" rows="2" maxlength="400">${escape(p?.note)}</textarea></label>
-    <label class="check"><input name="proportional" type="checkbox" required ${p?'checked':''}>${tr("L’étiquette indique un dosage proportionnel au volume et à la variation visée.")}</label>`,
+  const product = state.products.find(item=>item.id===id);
+  openEditor(product ? tr('Modifier le produit') : tr('Ajouter un produit'),`
+    <label class="field">${tr('Nom sur l’étiquette')}<input name="name" maxlength="80" value="${escape(product?.name)}" required></label>
+    <label class="field">${tr('Règle de dosage')}<select name="rule">${options(Object.entries(productRules).map(([key,label])=>[key,tr(label)]),ruleFor(product))}</select></label>
+    <fieldset class="stack product-rule-fields" id="correction-fields">
+      <div class="fields"><label class="field">${tr('Paramètre')}<select name="metric">${options(Object.entries(metrics).map(([key,m])=>[key,tr(m.label)]),product?.metric)}</select></label>
+      <label class="field">${tr('Effet')}<select name="direction">${options([['up',tr('Augmente')],['down',tr('Diminue')]],product?.direction)}</select></label></div>
+      <div class="fields">${numeric('targetMin',tr('Cible basse'),product?.targetMin,'0','',false)}
+      ${numeric('targetMax',tr('Cible haute'),product?.targetMax,'0','',false)}</div>
+      ${numeric('delta',tr('Variation indiquée (ppm ou pH)'),product?.delta,'0.0001')}
+    </fieldset>
+    <div class="fields">${numeric('amount',tr('Quantité indiquée'),product?.amount,'0.0001')}
+    <label class="field">${tr('Unité')}<select name="unit">${options(units.map(([code,label])=>[code,tr(label)]),product?.unit ?? 'g')}</select></label></div>
+    ${numeric('volume',tr('Volume de référence (L, si indiqué)'),product?.volume,'0.0001','',false)}
+    <fieldset class="stack product-rule-fields" id="bather-fields">
+      ${numeric('referencePeople',tr('Baigneurs pour cette dose de référence'),product?.referencePeople ?? 1,1,'',true,1)}
+      ${numeric('idleAmount',tr('Dose d’entretien sans baignade (si indiquée)'),product?.idleAmount,'0.0001','',false)}
+    </fieldset>
+    <fieldset class="stack product-rule-fields" id="schedule-fields">
+      <label class="check"><input name="afterUse" type="checkbox" ${product?.afterUse?'checked':''}>${tr('Après chaque baignade')}</label>
+      ${numeric('interval',tr('Délai maximal entre deux ajouts (jours)'),product?.interval,1,3650,false,1)}
+    </fieldset>
+    ${numeric('max',tr('Dose maximale par ajout pour le volume de référence, si indiquée'),product?.max,'0.0001','',false)}
+    <small>${tr('Unités à recopier telles qu’indiquées sur l’étiquette.')}</small>
+    <label class="field">${tr('Consignes de l’étiquette')} <span class="muted">${tr('Ex. circulation, délai avant une nouvelle mesure')}</span><textarea name="note" rows="2" maxlength="400">${escape(product?.note)}</textarea></label>
+    <label class="check"><input name="proportional" type="checkbox" required ${product?'checked':''}><span id="product-label-rule"></span></label>`,
     form=>{
       const name = form.get('name').trim();
-      if (!name) return tr("Saisis le nom du produit.");
-      const metric = form.get('metric');
-      const targetMin = form.get('targetMin') === '' ? null : Number(form.get('targetMin'));
-      const targetMax = form.get('targetMax') === '' ? null : Number(form.get('targetMax'));
-      if ((targetMin === null) !== (targetMax === null)) return tr('Renseigne les deux bornes ou laisse les deux champs vides.');
-      if (targetMin !== null && targetMin > targetMax) return tr('La cible basse doit être inférieure ou égale à la cible haute.');
-      if (metric === 'ph' && targetMax > 14) return tr('La cible de pH doit être comprise entre 0 et 14.');
-      const values = {name,metric,targetMin,targetMax,direction:form.get('direction'),unit:form.get('unit'),
-        amount:Number(form.get('amount')),volume:Number(form.get('volume')),delta:Number(form.get('delta')),
-        max:form.get('max') ? Number(form.get('max')) : null,note:form.get('note').trim()};
-      if (p) Object.assign(p,values);
-      else state.products.push({id:uid(),...values});
-      persist(tr("Produit enregistré."));
+      if (!name) return tr('Saisis le nom du produit.');
+      const optionalNumber = field => form.get(field) ? Number(form.get(field)) : null;
+      const rule = form.get('rule');
+      const config = {id:product?.id ?? uid(),name,rule,unit:form.get('unit'),amount:Number(form.get('amount')),
+        volume:optionalNumber('volume'),max:optionalNumber('max'),note:form.get('note').trim()};
+      if (rule === 'range') {
+        const metric = form.get('metric');
+        const targetMin = optionalNumber('targetMin');
+        const targetMax = optionalNumber('targetMax');
+        if ((targetMin === null) !== (targetMax === null)) return tr('Renseigne les deux bornes ou laisse les deux champs vides.');
+        if (targetMin !== null && targetMin > targetMax) return tr('La cible basse doit être inférieure ou égale à la cible haute.');
+        if (metric === 'ph' && targetMax > 14) return tr('La cible de pH doit être comprise entre 0 et 14.');
+        Object.assign(config,{metric,targetMin,targetMax,direction:form.get('direction'),delta:Number(form.get('delta'))});
+      } else {
+        Object.assign(config,{interval:optionalNumber('interval'),afterUse:form.has('afterUse')});
+        if (rule === 'people') {
+          config.referencePeople = Number(form.get('referencePeople'));
+          config.idleAmount = optionalNumber('idleAmount');
+        }
+      }
+      if (product) state.products[state.products.indexOf(product)] = config;
+      else state.products.push(config);
+      persist(tr('Produit enregistré.'));
     });
+  const form = $('#editor-form');
+  const ruleField = form.elements.rule;
+  function updateRule() {
+    const rule = ruleField.value;
+    const measured = rule === 'range';
+    const fields = [['correction-fields',measured],['bather-fields',rule==='people'],['schedule-fields',!measured]];
+    for (const [id,visible] of fields) {
+      const group = $('#'+id);
+      group.hidden = group.disabled = !visible;
+    }
+    form.elements.volume.required = measured;
+    $('#product-label-rule').textContent = tr(measured
+      ? 'L’étiquette indique un dosage proportionnel au volume et à la variation visée.'
+      : 'L’étiquette autorise le calcul selon la règle saisie.');
+  }
+  ruleField.addEventListener('change',()=>{
+    form.elements.proportional.checked = false;
+    updateRule();
+  });
+  updateRule();
 }
+
+function editUse() {
+  openEditor(tr('Noter une baignade'),numeric('people',tr('Nombre de baigneurs'),'',1,'',true,1),form=>{
+    const people = Number(form.get('people'));
+    if (!wholePositive(people)) return tr('Nombre de baigneurs');
+    state.journal.unshift({id:uid(),type:'use',date:new Date().toISOString(),spa:state.active,people});
+    persist(tr('Baignade enregistrée.'));
+  });
+}
+
 function editMeasure() {
   openEditor(tr("Nouvelle mesure"), Object.entries(metrics).map(([key,m])=>numeric(key,tr(m.label)+(m.unit?' ('+m.unit+')':''),'','0',m.max,false)).join(''), form=>{
     const values = Object.fromEntries(Object.keys(metrics).filter(key=>form.get(key)!=='').map(key=>[key,Number(form.get(key))]));
     if (!Object.keys(values).length) return tr("Saisis au moins une mesure.");
-    state.journal.unshift({type:'measure',date:new Date().toISOString(),spa:state.active,values});
+    state.journal.unshift({id:uid(),type:'measure',date:new Date().toISOString(),spa:state.active,values});
     persist(tr("Mesure enregistrée."));
   });
 }
 function refreshDose() {
   const product = state.products.find(p=>p.id === $('#dose-form').elements.product.value);
+  const fields = $('#dose-fields');
+  $('#dose-result').replaceChildren();
+  const rule = ruleFor(product);
+  if (rule !== 'range') {
+    const people = treatmentTiming(product).people;
+    fields.innerHTML = rule === 'people'
+      ? numeric('people',tr('Nombre de baigneurs'),people,0,'',true,1)
+      : '';
+    return;
+  }
   const m = metrics[product.metric];
   const latest = records()[product.metric];
   const suffix = m.unit ? ' ('+m.unit+')' : '';
@@ -321,26 +725,45 @@ function refreshDose() {
        ${numeric('targetMin',tr('Cible basse')+suffix,product.targetMin,'0',m.max)}
        ${numeric('targetMax',tr('Cible haute')+suffix,product.targetMax,'0',m.max)}
        </div>`;
-  $('#dose-result').replaceChildren();
 }
+
 function calculateDose(form) {
   const data = new FormData(form);
   const product = state.products.find(p=>p.id===data.get('product'));
   const result = $('#dose-result');
-  const dose = doseRange(product,spa().volume,Number(data.get('current')),Number(data.get('targetMin')),Number(data.get('targetMax')));
+  const rule = ruleFor(product);
+  const dose = rule === 'range'
+    ? doseRange(product,spa().volume,Number(data.get('current')),Number(data.get('targetMin')),Number(data.get('targetMax')))
+    : treatmentDose(product,spa().volume,Number(data.get('people')));
   if (dose.message) {
     result.textContent = tr(dose.message);
     return;
   }
   const amount = dose.low === dose.high ? number.format(dose.low) : `${number.format(dose.low)}–${number.format(dose.high)}`;
-  result.innerHTML = `<strong>≈ ${amount} ${unitLabel(product.unit)}</strong><span class="sub">${tr("Estimation d’après l’étiquette saisie. Vérifie la mesure, la cible et les consignes du produit avant tout ajout.")}</span>
+  result.innerHTML = `<strong>≈ ${amount} ${unitLabel(product.unit)}</strong><span class="sub">${tr(rule === 'range' ? "Estimation d’après l’étiquette saisie. Vérifie la mesure, la cible et les consignes du produit avant tout ajout." : "Estimation d’après la règle saisie. Suis les consignes de l’étiquette avant tout ajout.")}</span>
   ${dose.capped ? `<p class="notice">${tr('Borne haute limitée au maximum par ajout renseigné.')}</p>` : ''}
   ${product.note?'<p class="notice">'+escape(product.note)+'</p>':''}
   <button class="secondary measure-action" type="button" id="log-dose">${tr("Noter un ajout effectué")}</button>`;
   $('#log-dose').onclick = () => openEditor(tr("Quantité réellement ajoutée"),numeric('amount',tr('Quantité') + ' ('+unitLabel(product.unit)+')','','0.0001'),entry=>{
-    state.journal.unshift({type:'dose',date:new Date().toISOString(),spa:state.active,name:product.name,unit:product.unit,amount:Number(entry.get('amount'))});
+    state.journal.unshift({id:uid(),type:'dose',date:new Date().toISOString(),spa:state.active,productId:product.id,name:product.name,unit:product.unit,amount:Number(entry.get('amount'))});
     persist(tr("Ajout consigné dans le journal."));
   });
+}
+function treatmentDose(product,volume,people) {
+  const volumeRatio = product.volume ? volume / product.volume : 1;
+  let referenceAmount = product.amount;
+  if (ruleFor(product) === 'people') {
+    if (people === 0 && !product.idleAmount) {
+      return {message:'Configure une dose d’entretien sur la fiche du produit pour calculer une dose sans baignade.'};
+    }
+    referenceAmount = people === 0 ? product.idleAmount : product.amount * people / product.referencePeople;
+  }
+  const amount = Number((referenceAmount * volumeRatio).toPrecision(14));
+  const max = product.max ? Number((product.max * volumeRatio).toPrecision(14)) : Infinity;
+  if (amount > max) return {message:'Le calcul dépasse le maximum par ajout renseigné. Consulte les consignes de fractionnement du fabricant.'};
+  const displayed = Number(amount.toFixed(4));
+  if (!positive(displayed) || displayed > max) return {message:'Quantité hors de la précision du calculateur.'};
+  return {low:displayed,high:displayed};
 }
 function doseRange(product,volume,reading,targetMin,targetMax) {
   if (targetMin > targetMax) return {message:'La cible basse doit être inférieure ou égale à la cible haute.'};
@@ -374,8 +797,12 @@ $('#language').addEventListener('change',event => {
   state.locale = event.target.value;
   persist('');
 });
-window.addEventListener('focus',renderCheck);
-setInterval(renderCheck,60_000);
+function refreshDueStatus() {
+  renderCheck();
+  renderTreatments();
+}
+window.addEventListener('focus',refreshDueStatus);
+setInterval(refreshDueStatus,60_000);
 $('#spa-switch').addEventListener('change',event=>{state.active = event.target.value;persist(tr("Jacuzzi sélectionné."));});
 document.addEventListener('click',event=>{
   const button = event.target.closest('button');
@@ -384,6 +811,13 @@ document.addEventListener('click',event=>{
   if (button.dataset.action==='spa') editSpa(button.dataset.id);
   if (button.dataset.action==='product') editProduct(button.dataset.id);
   if (button.dataset.action==='measure') editMeasure();
+  if (button.dataset.action==='use') editUse();
+  if (button.dataset.action==='treatment') {
+    const form = $('#dose-form');
+    form.elements.product.value = button.dataset.id;
+    refreshDose();
+    form.elements.product.focus();
+  }
 });
 $('#cancel').onclick=()=>$('#editor').close();
 $('#editor-form').addEventListener('submit',event=>{
