@@ -11,25 +11,35 @@
 <style>
 :root{color-scheme:light;--ink:#142c2b;--muted:#4c6662;--line:#d6e3df;--bg:#f2f7f5;--teal:#0b654f;--dark:#102f2e;--mint:#c8f4d4;--paper:#fff;font-family:system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #2a9473;outline-offset:3px}
-.shell{max-width:1060px;padding:0 26px;margin:auto}.top{background:var(--dark);color:white}.top .shell{min-height:78px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:750;letter-spacing:-.04em}.brand-mark{background:var(--mint);color:var(--dark);border-radius:11px;width:36px;height:36px;display:grid;place-items:center;font-size:24px}.local{color:#ceeadb;font-size:14px;display:flex;align-items:center;gap:8px}.local::before{content:"";width:7px;height:7px;border-radius:50%;background:#8ee5ad}
-main{padding-top:28px!important;padding-bottom:40px!important}.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 88% 120%,#679e83 0%,#255e52 31%,transparent 67%),linear-gradient(120deg,#122f2f,#173d3a);padding:32px 36px;border-radius:25px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:22px;isolation:isolate}.hero::after{content:"";z-index:-1;position:absolute;width:660px;height:270px;right:-235px;bottom:-145px;transform:rotate(-16deg);border-radius:49%;background:repeating-radial-gradient(ellipse at center,transparent 0 22px,#d6ffe62e 24px 25px,transparent 27px 34px);pointer-events:none}.eyebrow{font-size:13px;letter-spacing:.15em;text-transform:uppercase;font-weight:750;color:#b6e7c9}.hero h1{font-size:clamp(37px,6vw,60px);line-height:1.08;letter-spacing:-.067em;margin:8px 0}.hero p{margin:8px 0 0;color:#d6eee1;font-size:16px}.hero select{background:#f7fffa;color:var(--ink);min-width:180px;max-width:100%;border:0}
+.shell{max-width:1060px;padding:0 26px;margin:auto}.top{position:sticky;top:0;z-index:5;background:var(--dark);color:white}.top .shell{min-height:78px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:750;letter-spacing:-.04em}.brand-mark{background:var(--mint);color:var(--dark);border-radius:11px;width:36px;height:36px;display:grid;place-items:center;font-size:24px}
+main{padding-top:28px!important;padding-bottom:max(22px,env(safe-area-inset-bottom))!important}.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 88% 120%,#679e83 0%,#255e52 31%,transparent 67%),linear-gradient(120deg,#122f2f,#173d3a);padding:32px 36px;border-radius:25px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:22px;isolation:isolate}.hero::after{content:"";z-index:-1;position:absolute;width:660px;height:270px;right:-235px;bottom:-145px;transform:rotate(-16deg);border-radius:49%;background:repeating-radial-gradient(ellipse at center,transparent 0 22px,#d6ffe62e 24px 25px,transparent 27px 34px);pointer-events:none}.eyebrow{font-size:13px;letter-spacing:.15em;text-transform:uppercase;font-weight:750;color:#b6e7c9}.hero h1{font-size:clamp(37px,6vw,60px);line-height:1.08;letter-spacing:-.067em;margin:8px 0}.hero p{margin:8px 0 0;color:#d6eee1;font-size:16px}.hero select{background:#f7fffa;color:var(--ink);min-width:180px;max-width:100%;border:0}
 .tabs{display:flex;gap:7px;margin:22px 0;border-bottom:1px solid var(--line);overflow:auto}.tab{padding:12px 16px;border:0;background:transparent;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent;font-weight:650}.tab[aria-current]{border-color:var(--teal);color:var(--teal)}
-.grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-head h2,.panel-head p{margin:0}.panel-head p{margin-top:5px}h2{font-size:24px;letter-spacing:-.045em;margin:0 0 13px}h3{font-size:17px;margin:0}.muted,small{color:var(--muted)}small,.sub{font-size:14px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{background:#eef6f2;border-radius:14px;padding:12px 10px;min-width:0}.metric-title{font-size:13px;font-weight:650}.metric-value{font-size:clamp(22px,4vw,33px);font-weight:740;letter-spacing:-.06em;display:block;margin:3px 0}.metric small{font-size:12px}.curve{height:4px;background:#d5e8df;border-radius:5px;margin-top:10px}.curve::before{content:"";display:block;width:35%;height:100%;background:#63a58d;border-radius:5px}.empty{color:var(--muted);margin:8px 0}.primary,.secondary,.text-btn{border-radius:12px;border:1px solid transparent;padding:10px 14px;min-height:44px;font-weight:700}.primary{background:var(--teal);color:white}.primary:hover{background:#084f3e}.secondary{background:white;border-color:var(--line);color:var(--ink)}.text-btn{background:transparent;color:var(--teal);padding-inline:7px}.measure-action{margin-top:15px;width:100%}.dose{background:#e2f2e9}.dose .panel-head{margin-bottom:15px}.dose p{margin:0}.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--line);flex-wrap:wrap}.row:first-child{border-top:0}.row p{margin:3px 0}.journal{margin-top:20px}.stack{display:grid;gap:13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;font-size:14px;font-weight:650;min-width:0}.field .muted{font-weight:400}input,select,textarea{width:100%;min-width:0;border:1px solid #b7cdc5;border-radius:10px;background:#fff;color:var(--ink);padding:10px 11px;min-height:44px}textarea{resize:vertical} .result{padding:13px 14px;background:#fff;border-radius:12px;border:1px solid var(--line);overflow-wrap:anywhere}.result:empty{display:none}.result strong{display:block;font-size:23px}.status{display:block;min-height:1em;color:var(--teal);margin-top:10px;font-size:14px}.foot{margin-top:21px;font-size:14px;color:var(--muted)}dialog{border:1px solid var(--line);border-radius:22px;padding:23px;width:min(520px,calc(100% - 24px));color:var(--ink);max-height:90dvh;overflow:auto}dialog::backdrop{background:#0d2827aa}.actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}.check{display:flex;align-items:flex-start;gap:9px;font-size:14px}.check input{width:18px;min-height:18px;margin:2px 0;flex:none}.notice{color:#734913;background:#fff4dd;border-radius:9px;padding:8px 10px;font-size:13px;margin:15px 0 0}
-.top-controls{display:flex;align-items:center;gap:14px}.language{display:flex;align-items:center;gap:7px;font-size:14px}.language select{width:auto;min-height:38px;padding:5px 8px}.check-status{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px;color:#d6eee1}.check-due{padding:3px 8px;background:#ffecbf;color:#3f2c11;border-radius:7px;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-head h2,.panel-head p{margin:0}.panel-head p{margin-top:5px}h2{font-size:24px;letter-spacing:-.045em;margin:0 0 13px}h3{font-size:17px;margin:0}.muted,small{color:var(--muted)}small,.sub{font-size:14px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{background:#eef6f2;border-radius:14px;padding:12px 10px;min-width:0}.metric-title{font-size:13px;font-weight:650}.metric-value{font-size:clamp(22px,4vw,33px);font-weight:740;letter-spacing:-.06em;display:block;margin:3px 0}.metric small{font-size:12px}.curve{height:4px;background:#d5e8df;border-radius:5px;margin-top:10px}.curve::before{content:"";display:block;width:35%;height:100%;background:#63a58d;border-radius:5px}.empty{color:var(--muted);margin:8px 0}.primary,.secondary,.text-btn{border-radius:12px;border:1px solid transparent;padding:10px 14px;min-height:44px;font-weight:700}.primary{background:var(--teal);color:white}.primary:hover{background:#084f3e}.secondary{background:white;border-color:var(--line);color:var(--ink)}.text-btn{background:transparent;color:var(--teal);padding-inline:7px}.measure-action{margin-top:15px;width:100%}.dose{background:#e2f2e9}.dose .panel-head{margin-bottom:15px}.dose p{margin:0}.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--line);flex-wrap:wrap}.row:first-child{border-top:0}.row p{margin:3px 0}.journal{margin-top:20px}.stack{display:grid;gap:13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;font-size:14px;font-weight:650;min-width:0}.field .muted{font-weight:400}input,select,textarea{width:100%;min-width:0;border:1px solid #b7cdc5;border-radius:10px;background:#fff;color:var(--ink);padding:10px 11px;min-height:44px}textarea{resize:vertical} .result{padding:13px 14px;background:#fff;border-radius:12px;border:1px solid var(--line);overflow-wrap:anywhere}.result:empty{display:none}.result strong{display:block;font-size:23px}.status{display:block;min-height:1em;color:var(--teal);margin-top:10px;font-size:14px}dialog{border:1px solid var(--line);border-radius:22px;padding:23px;width:min(520px,calc(100% - 24px));color:var(--ink);max-height:90dvh;overflow:auto}dialog::backdrop{background:#0d2827aa}.actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}.check{display:flex;align-items:flex-start;gap:9px;font-size:14px}.check input{accent-color:var(--teal);width:18px;min-height:18px;margin:2px 0;flex:none}.notice{color:#734913;background:#fff4dd;border-radius:9px;padding:8px 10px;font-size:13px;margin:15px 0 0}
+.check-status{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px;color:#d6eee1}.check-due{padding:3px 8px;background:#ffecbf;color:#3f2c11;border-radius:7px;font-weight:700}
 .backup-action[disabled]{opacity:.55;cursor:default}.backup-summary{margin:0;overflow-wrap:anywhere}.backup-settings[hidden],.backup-settings [hidden]{display:none}.backup-settings .notice{margin:0}
 .product-rule-fields{border:0;margin:0;padding:0;min-width:0}.product-rule-fields[hidden]{display:none}
-@media(max-width:540px){.top-controls .local,.language span{display:none}} 
-@media(max-width:720px){.shell{padding-inline:15px}.top .shell{min-height:62px}main{padding-top:16px!important}.hero{padding:23px 20px;grid-template-columns:1fr;gap:14px;border-radius:20px}.hero select{width:auto;min-width:170px}.grid{grid-template-columns:1fr;gap:14px}.panel{padding:17px;border-radius:18px}.tabs{margin:15px 0;gap:0}.tab{padding-inline:12px}.journal{margin-top:14px}.metric{padding-inline:8px}.metric-title{font-size:12px}}
+#spa-overview[hidden]{display:none}.settings-link{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid #bce7d44d;border-radius:13px;color:#f2fff7;background:#ffffff0d}.settings-link:hover,.settings-link[aria-current]{background:#c8f4d4;color:var(--dark)}.settings-link:focus-visible{outline-color:var(--mint)}.settings-link svg{width:22px;height:22px}
+.settings-page{display:grid;gap:20px}.settings-header{padding:3px 0 0}.settings-header h1{font-size:clamp(34px,6vw,48px);line-height:1.15;letter-spacing:-.055em;margin:9px 0 5px}.settings-header p{margin:0}.settings-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:700;text-decoration:none}.settings-back svg{width:17px;height:17px}.settings-back:hover{text-decoration:underline}.settings-language{display:flex;align-items:center;justify-content:space-between;gap:14px}.settings-language label{font-weight:700}.settings-language select{width:min(52%,240px)}.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-grid h2{margin:0 0 4px}
+.file-picker{display:flex;align-items:center;gap:12px;min-height:74px;width:100%;min-width:0;text-align:left;padding:11px 13px;border:1px dashed #87ac9d;border-radius:13px;background:#f2f8f4;color:var(--ink)}.file-picker:hover,.file-picker.is-selected{border-style:solid;border-color:#288167;background:#e8f4ed}.file-icon{display:grid;place-items:center;width:39px;height:39px;flex:none;border-radius:11px;background:#d5ebdf;color:var(--teal)}.file-icon svg{width:20px;height:20px}.file-content{display:grid;gap:3px;min-width:0}.file-content strong{font-size:15px}.file-content small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-invalid{color:#8b361c}
+@media(max-width:540px){.tabs{overflow:visible}.tab{flex:1;padding-inline:4px;font-size:14px}.settings-page{gap:14px}.settings-grid h2{font-size:21px}}
+@media(max-width:720px){.shell{padding-inline:15px}.top .shell{min-height:62px}main{padding-top:16px!important}.hero{padding:23px 20px;grid-template-columns:1fr;gap:14px;border-radius:20px}.hero select{width:auto;min-width:170px}.grid,.settings-grid{grid-template-columns:1fr;gap:14px}.panel{padding:17px;border-radius:18px}.tabs{margin:15px 0;gap:0}.tab{padding-inline:clamp(4px,1.5vw,12px)}.journal{margin-top:14px}.metric{padding-inline:8px}.metric-title{font-size:12px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="shell"><div class="brand"><span class="brand-mark" aria-hidden="true">≋</span>Spa local</div><div class="top-controls"><label class="language"><span data-i18n="Langue">Langue</span><select id="language" data-i18n-aria="Langue" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option><option value="nb">Norsk</option></select></label><div class="local" data-i18n="Données sur cet appareil">Données sur cet appareil</div></div></div></header>
+<header class="top"><div class="shell">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">≋</span>Spa local</div>
+  <a class="settings-link" id="settings-link" href="#settings" aria-label="Paramètres" data-i18n-aria="Paramètres">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 3h4l.5 2.5 1.6.9 2.4-.8 2 3.4-1.9 1.7v2l1.9 1.7-2 3.4-2.4-.8-1.6.9L14 21h-4l-.5-2.5-1.6-.9-2.4.8-2-3.4 1.9-1.7v-2L3.5 9.6l2-3.4 2.4.8 1.6-.9L10 3z"/>
+      <circle cx="12" cy="12" r="3.1"/>
+    </svg>
+  </a>
+</div></header>
 <main class="shell">
-<section class="hero"><div><div class="eyebrow" data-i18n="Carnet d’entretien">Carnet d’entretien</div><h1 id="spa-title"></h1><p id="spa-volume"></p><div id="last-check" class="check-status"></div></div><select id="spa-switch" data-i18n-aria="Jacuzzi actif" aria-label="Jacuzzi actif"></select></section>
-<nav class="tabs" data-i18n-aria="Sections" aria-label="Sections"><button class="tab" data-tab="home" data-i18n="Aujourd’hui">Aujourd’hui</button><button class="tab" data-tab="journal" data-i18n="Journal">Journal</button><button class="tab" data-tab="products" data-i18n="Produits">Produits</button><button class="tab" data-tab="spas" data-i18n="Jacuzzis">Jacuzzis</button><button class="tab" data-tab="backup" data-i18n="Sauvegarde">Sauvegarde</button></nav>
+<div id="spa-overview"><section class="hero"><div><div class="eyebrow" data-i18n="Carnet d’entretien">Carnet d’entretien</div><h1 id="spa-title"></h1><p id="spa-volume"></p><div id="last-check" class="check-status"></div></div><select id="spa-switch" data-i18n-aria="Jacuzzi actif" aria-label="Jacuzzi actif"></select></section>
+<nav class="tabs" data-i18n-aria="Sections" aria-label="Sections"><button class="tab" data-tab="home" data-i18n="Aujourd’hui">Aujourd’hui</button><button class="tab" data-tab="journal" data-i18n="Journal">Journal</button><button class="tab" data-tab="products" data-i18n="Produits">Produits</button><button class="tab" data-tab="spas" data-i18n="Jacuzzis">Jacuzzis</button></nav></div>
 <div id="screen"></div>
 <div id="status" class="status" role="status"></div>
-<div class="foot" data-i18n="Maquette · Stockage dans ce navigateur">Maquette · Stockage dans ce navigateur</div>
 </main>
 <dialog id="editor" aria-labelledby="editor-title"><form id="editor-form" class="stack"><h2 id="editor-title"></h2><div id="editor-fields" class="stack"></div><div class="actions"><button class="secondary" type="button" id="cancel" data-i18n="Annuler">Annuler</button><button class="primary" data-i18n="Enregistrer">Enregistrer</button></div></form></dialog>
 <script>
@@ -65,6 +75,11 @@ try {
 let tab = 'home';
 let submitEdit;
 const dictionary = {
+  "Paramètres": ["Settings", "Innstillinger"],
+  "Retour au carnet": ["Back to log", "Tilbake til loggen"],
+  "Choisir un fichier": ["Choose a file", "Velg en fil"],
+  "Changer de fichier": ["Change file", "Bytt fil"],
+  "Sauvegarde Spa local (.json)": ["Spa local backup (.json)", "Spa local-sikkerhetskopi (.json)"],
   "Règle de dosage": ["Dosing rule", "Doseringsregel"],
   "Selon une mesure": ["Based on a reading", "Basert på en måling"],
   "Dose fixe": ["Fixed dose", "Fast dose"],
@@ -94,8 +109,6 @@ const dictionary = {
   "Jacuzzis, produits et langue.": ["Hot tubs, products and language.", "Boblebad, produkter og språk."],
   "Inclure l’historique": ["Include history", "Ta med historikk"],
   "Télécharger le fichier JSON": ["Download JSON file", "Last ned JSON-fil"],
-  "Fichier de sauvegarde": ["Backup file", "Sikkerhetskopifil"],
-  "Choisis un fichier JSON exporté par Spa local.": ["Choose a JSON file exported from Spa local.", "Velg en JSON-fil eksportert fra Spa local."],
   "Version du format": ["Format version", "Formatversjon"],
   "Entrées du journal": ["Log entries", "Loggoppføringer"],
   "Historique absent": ["No history in file", "Ingen historikk i filen"],
@@ -120,7 +133,6 @@ const dictionary = {
   "Journal": ["Logbook", "Logg"],
   "Produits": ["Products", "Produkter"],
   "Jacuzzis": ["Hot tubs", "Boblebad"],
-  "Maquette · Stockage dans ce navigateur": ["Prototype · Stored in this browser", "Prototype · Lagret i denne nettleseren"],
   "Annuler": ["Cancel", "Avbryt"],
   "Enregistrer": ["Save", "Lagre"],
   "Alcalinité": ["Alkalinity", "Alkalitet"],
@@ -322,7 +334,11 @@ function render() {
   document.documentElement.lang = state.locale;
   document.querySelectorAll('[data-i18n]').forEach(element => { element.textContent = tr(element.dataset.i18n); });
   document.querySelectorAll('[data-i18n-aria]').forEach(element => element.setAttribute('aria-label',tr(element.dataset.i18nAria)));
-  $('#language').value = state.locale;
+  const settingsOpen = location.hash === '#settings';
+  $('#spa-overview').hidden = settingsOpen;
+  if (settingsOpen) $('#settings-link').setAttribute('aria-current','page');
+  else $('#settings-link').removeAttribute('aria-current');
+  document.title = settingsOpen ? tr('Paramètres') + ' · Spa local' : 'Spa local';
   $('#spa-title').textContent = spaName(spa());
   renderCheck();
   $('#spa-volume').textContent = number.format(spa().volume) + ' ' + tr('L d’eau');
@@ -333,7 +349,6 @@ function render() {
   });
   const data = records();
   const screens = {
-    backup: backupScreen,
     home: () => `<div class="grid"><section class="panel"><div class="panel-head"><div><h2>${tr("Mesures de l’eau")}</h2><p class="sub muted">${tr("Dernier relevé de chaque paramètre")}</p></div></div>
     <div class="metrics">${Object.entries(metrics).map(([key,metric])=>`<div class="metric"><div class="metric-title">${tr(metric.label)}</div><span class="metric-value">${data[key]?number.format(data[key].values[key]):'–'}</span><small>${data[key] ? (metric.unit || dateText(data[key].date)) : tr("À mesurer")}</small></div>`).join('')}</div>
     <button class="primary measure-action" data-action="measure">${tr("+ Nouvelle mesure")}</button></section>${dosePanel()}</div>
@@ -345,24 +360,51 @@ function render() {
     spas: () => `<section class="panel"><div class="panel-head"><h2>${tr("Mes jacuzzis")}</h2><button class="primary" data-action="spa">${tr("+ Jacuzzi")}</button></div>
     ${state.spas.map(item=>`<div class="row"><div><h3>${escape(spaName(item))}</h3><p class="sub muted">${number.format(item.volume)} L${item.id===state.active?' · ' + tr('Jacuzzi actif'):''}</p></div><button class="secondary" data-action="spa" data-id="${item.id}">${tr("Modifier")}</button></div>`).join('')}</section>`
   };
-  $('#screen').innerHTML = screens[tab]();
-  if ($('#dose-form')) refreshDose();
-  renderTreatments();
-  if (tab === 'backup') setupBackupScreen();
+  $('#screen').innerHTML = settingsOpen ? settingsScreen() : screens[tab]();
+  if (settingsOpen) {
+    $('#language').value = state.locale;
+    $('#language').addEventListener('change',event=>{
+      state.locale = event.target.value;
+      persist('');
+      $('#language').focus();
+    });
+    $('#settings-back').addEventListener('click',closeSettings);
+    setupBackupScreen();
+  } else {
+    if ($('#dose-form')) refreshDose();
+    renderTreatments();
+  }
 }
 const backupFormat = 'spa-local-backup';
 const backupVersion = 1;
 
-function backupScreen() {
-  return `<div class="grid">
+function settingsScreen() {
+  return `<div class="settings-page">
+    <header class="settings-header">
+      <a class="settings-back" id="settings-back" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+        ${tr('Retour au carnet')}
+      </a>
+      <h1 id="settings-title" tabindex="-1">${tr('Paramètres')}</h1>
+      <p class="muted">${tr('Données sur cet appareil')}</p>
+    </header>
+    <section class="panel settings-language">
+      <label for="language">${tr('Langue')}</label>
+      <select id="language"><option value="fr">Français</option><option value="en">English</option><option value="nb">Norsk</option></select>
+    </section>
+    <div class="grid settings-grid">
     <form class="panel stack" id="export-backup">
       <div><h2>${tr('Exporter une sauvegarde')}</h2><p class="muted backup-summary">${tr('Jacuzzis, produits et langue.')}</p></div>
       <label class="check"><input name="history" type="checkbox" checked>${tr('Inclure l’historique')}</label>
       <button class="primary">${tr('Télécharger le fichier JSON')}</button>
     </form>
     <form class="panel stack" id="import-backup">
-      <div><h2>${tr('Importer une sauvegarde')}</h2><p class="muted backup-summary">${tr('Choisis un fichier JSON exporté par Spa local.')}</p></div>
-      <label class="field">${tr('Fichier de sauvegarde')}<input name="file" type="file" accept=".json,application/json" required></label>
+      <div><h2>${tr('Importer une sauvegarde')}</h2></div>
+      <input name="file" type="file" accept=".json,application/json" hidden>
+      <button class="file-picker" id="backup-picker" type="button">
+        <span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7M8 15h8"/></svg></span>
+        <span class="file-content"><strong id="backup-picker-label">${tr('Choisir un fichier')}</strong><small id="backup-file-name">${tr('Sauvegarde Spa local (.json)')}</small></span>
+      </button>
       <p class="backup-summary muted" id="backup-summary" role="status" hidden></p>
       <div class="stack backup-settings" id="backup-settings" hidden>
         <label class="field">${tr('Mode d’import')}<select name="mode">
@@ -372,10 +414,10 @@ function backupScreen() {
         <label class="check" id="backup-history"><input name="history" type="checkbox" checked>${tr('Inclure l’historique')}</label>
         <p class="notice" id="backup-effect"></p>
         <label class="check backup-confirm" id="backup-confirm" hidden><input name="confirm" type="checkbox">${tr('Je confirme le remplacement.')}</label>
+        <button class="primary backup-action" type="submit" disabled>${tr('Importer')}</button>
       </div>
-      <button class="primary backup-action" disabled>${tr('Importer')}</button>
     </form>
-  </div>`;
+  </div></div>`;
 }
 
 function backupDocument(source,includeHistory) {
@@ -521,7 +563,9 @@ function setupBackupScreen() {
   const {file,mode,history,confirm} = form.elements;
   const summary = $('#backup-summary');
   const settings = $('#backup-settings');
-  const submit = form.querySelector('button');
+  const submit = form.querySelector('button[type="submit"]');
+  const picker = $('#backup-picker');
+  picker.addEventListener('click',()=>file.click());
   let pending;
   function updateImportOptions() {
     const replacing = mode.value === 'replace';
@@ -540,6 +584,10 @@ function setupBackupScreen() {
     confirm.checked = false;
     mode.value = 'add';
     const selected = file.files[0];
+    picker.classList.toggle('is-selected',Boolean(selected));
+    $('#backup-picker-label').textContent = tr(selected ? 'Changer de fichier' : 'Choisir un fichier');
+    $('#backup-file-name').textContent = selected?.name ?? tr('Sauvegarde Spa local (.json)');
+    summary.classList.remove('file-invalid');
     if (!selected) return;
     try {
       const backup = JSON.parse(await selected.text());
@@ -558,6 +606,7 @@ function setupBackupScreen() {
       updateImportOptions();
     } catch (error) {
       if (!file.isConnected || file.files[0] !== selected) return;
+      summary.classList.add('file-invalid');
       summary.textContent = tr(error.message === 'Cette version de sauvegarde n’est pas prise en charge.'
         ? error.message : 'Ce fichier n’est pas une sauvegarde Spa local valide.');
     }
@@ -793,10 +842,28 @@ function doseRange(product,volume,reading,targetMin,targetMax) {
   }
   return {low,high,capped};
 }
-$('#language').addEventListener('change',event => {
-  state.locale = event.target.value;
-  persist('');
+function renderRoute() {
+  $('#status').textContent = '';
+  render();
+  window.scrollTo(0,0);
+  ($('#settings-title') ?? $('#settings-link')).focus({preventScroll:true});
+}
+function closeSettings(event) {
+  event.preventDefault();
+  if (history.state?.spaSettings) history.back();
+  else {
+    history.replaceState(null,'',location.pathname+location.search);
+    renderRoute();
+  }
+}
+$('#settings-link').addEventListener('click',event=>{
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (location.hash === '#settings') return;
+  history.pushState({spaSettings:true},'','#settings');
+  renderRoute();
 });
+window.addEventListener('hashchange',renderRoute);
 function refreshDueStatus() {
   renderCheck();
   renderTreatments();
