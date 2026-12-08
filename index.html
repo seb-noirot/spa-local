@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f2d2c">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="description" content="Le carnet d’entretien local de ton jacuzzi.">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Spa local</title>
+<style>
+:root{color-scheme:light;--ink:#142c2b;--muted:#4c6662;--line:#d6e3df;--bg:#f2f7f5;--teal:#0b654f;--dark:#102f2e;--mint:#c8f4d4;--paper:#fff;font-family:system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #2a9473;outline-offset:3px}
+.shell{max-width:1060px;padding:0 26px;margin:auto}.top{background:var(--dark);color:white}.top .shell{min-height:78px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:750;letter-spacing:-.04em}.brand-mark{background:var(--mint);color:var(--dark);border-radius:11px;width:36px;height:36px;display:grid;place-items:center;font-size:24px}.local{color:#ceeadb;font-size:14px;display:flex;align-items:center;gap:8px}.local::before{content:"";width:7px;height:7px;border-radius:50%;background:#8ee5ad}
+main{padding-top:28px!important;padding-bottom:40px!important}.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 88% 120%,#679e83 0%,#255e52 31%,transparent 67%),linear-gradient(120deg,#122f2f,#173d3a);padding:32px 36px;border-radius:25px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:22px;isolation:isolate}.hero::after{content:"";z-index:-1;position:absolute;width:660px;height:270px;right:-235px;bottom:-145px;transform:rotate(-16deg);border-radius:49%;background:repeating-radial-gradient(ellipse at center,transparent 0 22px,#d6ffe62e 24px 25px,transparent 27px 34px);pointer-events:none}.eyebrow{font-size:13px;letter-spacing:.15em;text-transform:uppercase;font-weight:750;color:#b6e7c9}.hero h1{font-size:clamp(37px,6vw,60px);line-height:1.08;letter-spacing:-.067em;margin:8px 0}.hero p{margin:8px 0 0;color:#d6eee1;font-size:16px}.hero select{background:#f7fffa;color:var(--ink);min-width:180px;max-width:100%;border:0}
+.tabs{display:flex;gap:7px;margin:22px 0;border-bottom:1px solid var(--line);overflow:auto}.tab{padding:12px 16px;border:0;background:transparent;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent;font-weight:650}.tab[aria-current]{border-color:var(--teal);color:var(--teal)}
+.grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-head h2,.panel-head p{margin:0}.panel-head p{margin-top:5px}h2{font-size:24px;letter-spacing:-.045em;margin:0 0 13px}h3{font-size:17px;margin:0}.muted,small{color:var(--muted)}small,.sub{font-size:14px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{background:#eef6f2;border-radius:14px;padding:12px 10px;min-width:0}.metric-title{font-size:13px;font-weight:650}.metric-value{font-size:clamp(22px,4vw,33px);font-weight:740;letter-spacing:-.06em;display:block;margin:3px 0}.metric small{font-size:12px}.curve{height:4px;background:#d5e8df;border-radius:5px;margin-top:10px}.curve::before{content:"";display:block;width:35%;height:100%;background:#63a58d;border-radius:5px}.empty{color:var(--muted);margin:8px 0}.primary,.secondary,.text-btn{border-radius:12px;border:1px solid transparent;padding:10px 14px;min-height:44px;font-weight:700}.primary{background:var(--teal);color:white}.primary:hover{background:#084f3e}.secondary{background:white;border-color:var(--line);color:var(--ink)}.text-btn{background:transparent;color:var(--teal);padding-inline:7px}.measure-action{margin-top:15px;width:100%}.dose{background:#e2f2e9}.dose .panel-head{margin-bottom:15px}.dose p{margin:0}.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--line);flex-wrap:wrap}.row:first-child{border-top:0}.row p{margin:3px 0}.journal{margin-top:20px}.stack{display:grid;gap:13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;font-size:14px;font-weight:650;min-width:0}.field .muted{font-weight:400}input,select,textarea{width:100%;min-width:0;border:1px solid #b7cdc5;border-radius:10px;background:#fff;color:var(--ink);padding:10px 11px;min-height:44px}textarea{resize:vertical} .result{padding:13px 14px;background:#fff;border-radius:12px;border:1px solid var(--line);overflow-wrap:anywhere}.result:empty{display:none}.result strong{display:block;font-size:23px}.status{display:block;min-height:1em;color:var(--teal);margin-top:10px;font-size:14px}.foot{margin-top:21px;font-size:14px;color:var(--muted)}dialog{border:1px solid var(--line);border-radius:22px;padding:23px;width:min(520px,calc(100% - 24px));color:var(--ink);max-height:90dvh;overflow:auto}dialog::backdrop{background:#0d2827aa}.actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}.check{display:flex;align-items:flex-start;gap:9px;font-size:14px}.check input{width:18px;min-height:18px;margin:2px 0;flex:none}.notice{color:#734913;background:#fff4dd;border-radius:9px;padding:8px 10px;font-size:13px;margin:15px 0 0}
+.top-controls{display:flex;align-items:center;gap:14px}.language{display:flex;align-items:center;gap:7px;font-size:14px}.language select{width:auto;min-height:38px;padding:5px 8px}.check-status{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px;color:#d6eee1}.check-due{padding:3px 8px;background:#ffecbf;color:#3f2c11;border-radius:7px;font-weight:700}
+@media(max-width:540px){.top-controls .local,.language span{display:none}} 
+@media(max-width:720px){.shell{padding-inline:15px}.top .shell{min-height:62px}main{padding-top:16px!important}.hero{padding:23px 20px;grid-template-columns:1fr;gap:14px;border-radius:20px}.hero select{width:auto;min-width:170px}.grid{grid-template-columns:1fr;gap:14px}.panel{padding:17px;border-radius:18px}.tabs{margin:15px 0;gap:0}.tab{padding-inline:12px}.journal{margin-top:14px}.metric{padding-inline:8px}.metric-title{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell"><div class="brand"><span class="brand-mark" aria-hidden="true">≋</span>Spa local</div><div class="top-controls"><label class="language"><span data-i18n="Langue">Langue</span><select id="language" data-i18n-aria="Langue" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option><option value="nb">Norsk</option></select></label><div class="local" data-i18n="Données sur cet appareil">Données sur cet appareil</div></div></div></header>
+<main class="shell">
+<section class="hero"><div><div class="eyebrow" data-i18n="Carnet d’entretien">Carnet d’entretien</div><h1 id="spa-title"></h1><p id="spa-volume"></p><div id="last-check" class="check-status"></div></div><select id="spa-switch" data-i18n-aria="Jacuzzi actif" aria-label="Jacuzzi actif"></select></section>
+<nav class="tabs" data-i18n-aria="Sections" aria-label="Sections"><button class="tab" data-tab="home" data-i18n="Aujourd’hui">Aujourd’hui</button><button class="tab" data-tab="journal" data-i18n="Journal">Journal</button><button class="tab" data-tab="products" data-i18n="Produits">Produits</button><button class="tab" data-tab="spas" data-i18n="Jacuzzis">Jacuzzis</button></nav>
+<div id="screen"></div>
+<div id="status" class="status" role="status"></div>
+<div class="foot" data-i18n="Maquette · Stockage dans ce navigateur">Maquette · Stockage dans ce navigateur</div>
+</main>
+<dialog id="editor" aria-labelledby="editor-title"><form id="editor-form" class="stack"><h2 id="editor-title"></h2><div id="editor-fields" class="stack"></div><div class="actions"><button class="secondary" type="button" id="cancel" data-i18n="Annuler">Annuler</button><button class="primary" data-i18n="Enregistrer">Enregistrer</button></div></form></dialog>
+<script>
+'use strict';
+const metrics = {
+  alkalinity: {label:"Alcalinité", unit:'ppm', step:'any', max:''},
+  chlorine: {label:"Chlore libre", unit:'ppm', step:'any', max:''},
+  ph: {label:'pH', unit:'', step:'any', max:'14'}
+};
+const key = 'spa-local-v1';
+const $ = selector => document.querySelector(selector);
+const initial = {locale:'fr',active:'home-spa',spas:[{id:'home-spa',name:"Jacuzzi maison",defaultName:true,volume:1500}],products:[],journal:[]};
+let state = structuredClone(initial);
+let storageAvailable = true;
+try {
+  const saved = localStorage.getItem(key);
+  if (saved) {
+    state = {...initial,...JSON.parse(saved)};
+    const original = state.spas.find(item => item.id === 'home-spa');
+    if (original?.name === 'Jacuzzi maison' && original.defaultName === undefined) original.defaultName = true;
+  }
+  localStorage.setItem(key, JSON.stringify(state));
+} catch { storageAvailable = false; }
+let tab = 'home';
+let submitEdit;
+const dictionary = {
+  "Données sur cet appareil": ["Data on this device", "Data på denne enheten"],
+  "Carnet d’entretien": ["Maintenance log", "Vedlikeholdslogg"],
+  "Jacuzzi actif": ["Active hot tub", "Aktivt boblebad"],
+  "Sections": ["Sections", "Seksjoner"],
+  "Aujourd’hui": ["Today", "I dag"],
+  "Journal": ["Logbook", "Logg"],
+  "Produits": ["Products", "Produkter"],
+  "Jacuzzis": ["Hot tubs", "Boblebad"],
+  "Maquette · Stockage dans ce navigateur": ["Prototype · Stored in this browser", "Prototype · Lagret i denne nettleseren"],
+  "Annuler": ["Cancel", "Avbryt"],
+  "Enregistrer": ["Save", "Lagre"],
+  "Alcalinité": ["Alkalinity", "Alkalitet"],
+  "Chlore libre": ["Free chlorine", "Fritt klor"],
+  "Jacuzzi maison": ["Home hot tub", "Boblebad hjemme"],
+  "L d’eau": ["L of water", "L vann"],
+  "Le navigateur bloque la sauvegarde. Tes changements restent visibles tant que cette page est ouverte.": ["The browser blocks saving. Your changes stay visible while this page is open.", "Nettleseren blokkerer lagring. Endringene vises så lenge siden er åpen."],
+  "Mesure": ["Reading", "Måling"],
+  "Ajout déclaré": ["Logged dose", "Registrert tilsetning"],
+  "Ton journal est vide. Enregistre une première mesure.": ["Your log is empty. Save your first reading.", "Loggen er tom. Lagre den første målingen."],
+  "Calculer un dosage": ["Calculate a dose", "Beregn dosering"],
+  "Ajoute un produit avec le dosage indiqué sur son étiquette. Le calcul utilisera le volume du jacuzzi.": ["Add a product with the dose listed on its label. The calculation uses the hot tub volume.", "Legg til et produkt med doseringen som står på etiketten. Beregningen bruker vannvolumet i boblebadet."],
+  "Configurer un produit": ["Set up a product", "Legg til et produkt"],
+  "Produit": ["Product", "Produkt"],
+  "Calculer": ["Calculate", "Beregn"],
+  "Mesures de l’eau": ["Water readings", "Vannmålinger"],
+  "Dernier relevé de chaque paramètre": ["Latest reading for each parameter", "Siste måling for hver parameter"],
+  "À mesurer": ["Awaiting reading", "Avventer måling"],
+  "+ Nouvelle mesure": ["+ New reading", "+ Ny måling"],
+  "Activité récente": ["Recent activity", "Siste aktivitet"],
+  "Voir le journal": ["View logbook", "Se loggen"],
+  "+ Mesure": ["+ Reading", "+ Måling"],
+  "Mes produits": ["My products", "Mine produkter"],
+  "+ Produit": ["+ Product", "+ Produkt"],
+  "Augmente": ["Raises", "Øker"],
+  "Diminue": ["Lowers", "Senker"],
+  "Modifier": ["Edit", "Rediger"],
+  "Ajoute tes produits en recopiant les instructions de leur étiquette.": ["Add your products using the instructions on their labels.", "Legg til produktene dine med instruksjonene på etikettene."],
+  "Mes jacuzzis": ["My hot tubs", "Mine boblebad"],
+  "+ Jacuzzi": ["+ Hot tub", "+ Boblebad"],
+  "Modifier le jacuzzi": ["Edit hot tub", "Rediger boblebad"],
+  "Ajouter un jacuzzi": ["Add a hot tub", "Legg til boblebad"],
+  "Nom": ["Name", "Navn"],
+  "Volume d’eau réel (L)": ["Actual water volume (L)", "Faktisk vannvolum (L)"],
+  "Saisis le nom du jacuzzi.": ["Enter the hot tub name.", "Skriv inn navnet på boblebadet."],
+  "Jacuzzi enregistré.": ["Hot tub saved.", "Boblebad lagret."],
+  "Modifier le produit": ["Edit product", "Rediger produkt"],
+  "Ajouter un produit": ["Add a product", "Legg til produkt"],
+  "Nom sur l’étiquette": ["Name on label", "Navn på etiketten"],
+  "Paramètre": ["Parameter", "Parameter"],
+  "Effet": ["Effect", "Virkning"],
+  "Quantité indiquée": ["Amount on label", "Mengde på etiketten"],
+  "Unité": ["Unit", "Enhet"],
+  "Pour un volume de (L)": ["For a water volume of (L)", "For et vannvolum på (L)"],
+  "Variation indiquée (ppm ou pH)": ["Change on label (ppm or pH)", "Endring på etiketten (ppm eller pH)"],
+  "Dose maximale par ajout pour le volume de référence, si indiquée": ["Maximum dose per addition for the reference volume, if specified", "Maksimal dose per tilsetning for referansevolumet, hvis oppgitt"],
+  "Consignes de l’étiquette": ["Label instructions", "Instruksjoner på etiketten"],
+  "Ex. circulation, délai avant une nouvelle mesure": ["E.g. circulation or time before testing again", "F.eks. sirkulasjon eller ventetid før ny måling"],
+  "L’étiquette indique un dosage proportionnel au volume et à la variation visée.": ["The label specifies a dose proportional to volume and the intended change.", "Etiketten angir en dose som er proporsjonal med vannvolumet og ønsket endring."],
+  "Saisis le nom du produit.": ["Enter the product name.", "Skriv inn produktnavnet."],
+  "Produit enregistré.": ["Product saved.", "Produkt lagret."],
+  "Nouvelle mesure": ["New reading", "Ny måling"],
+  "Saisis au moins une mesure.": ["Enter at least one reading.", "Legg inn minst én måling."],
+  "Mesure enregistrée.": ["Reading saved.", "Måling lagret."],
+  "Cible": ["Target", "Målverdi"],
+  "La mesure est déjà à la cible.": ["The reading already matches the target.", "Målingen er allerede lik målverdien."],
+  "Ce produit agit dans le sens inverse de la correction demandée.": ["This product moves the reading away from the target.", "Produktet endrer målingen i motsatt retning."],
+  "Quantité hors de la précision du calculateur.": ["The amount is outside the calculator’s precision.", "Mengden er utenfor kalkulatorens presisjon."],
+  "Le calcul dépasse le maximum par ajout renseigné. Consulte les consignes de fractionnement du fabricant.": ["The calculated amount exceeds your maximum per addition. Check the manufacturer’s instructions on splitting the dose.", "Beregningen overskrider maksimal mengde per tilsetning. Sjekk produsentens instrukser for å dele opp dosen."],
+  "Estimation d’après l’étiquette saisie. Vérifie la mesure, la cible et les consignes du produit avant tout ajout.": ["Estimate based on the label you entered. Check the reading, the target and the product instructions before adding anything.", "Estimat basert på opplysningene fra etiketten. Sjekk målingen, målverdien og produktinstruksjonene før tilsetning."],
+  "Noter un ajout effectué": ["Log an actual dose", "Registrer tilsatt mengde"],
+  "Quantité réellement ajoutée": ["Amount actually added", "Mengde som ble tilsatt"],
+  "Quantité": ["Amount", "Mengde"],
+  "Ajout consigné dans le journal.": ["Dose recorded in the logbook.", "Tilsetning registrert i loggen."],
+  "Jacuzzi sélectionné.": ["Hot tub selected.", "Boblebad valgt."],
+  "Le stockage local est indisponible dans ce navigateur.": ["Local storage is unavailable in this browser.", "Lokal lagring er utilgjengelig i denne nettleseren."],
+  "Le cache hors ligne n’a pas pu être activé.": ["Offline caching could not be enabled.", "Frakoblet lagring kunne ikke aktiveres."],
+  "Langue": ["Language", "Språk"],
+  "Dernier contrôle": ["Last check", "Siste kontroll"],
+  "Aucun contrôle enregistré": ["No check recorded", "Ingen kontroll registrert"],
+  "Contrôle à faire": ["Check due", "Tid for kontroll"],
+  "Rappeler un contrôle après (jours)": ["Remind me after (days)", "Påminnelse etter (dager)"],
+  "Laisse vide pour désactiver le rappel.": ["Leave blank to turn off the reminder.", "La feltet stå tomt for å slå av påminnelsen."],
+  "Unités à recopier telles qu’indiquées sur l’étiquette.": ["Use the unit shown on the label.", "Bruk måleenheten som står på etiketten."],
+  "Cuillère à café (tsp)": ["Teaspoon (tsp)", "Teskje (ts)"],
+  "Cuillère à soupe (tbsp)": ["Tablespoon (tbsp)", "Spiseskje (ss)"],
+  "c. à café": ["tsp", "ts"],
+  "c. à soupe": ["tbsp", "ss"]
+};
+const tr = label => dictionary[label]?.[{en:0,nb:1}[state.locale]] ?? label;
+const locale = () => ({fr:'fr-FR',en:'en-GB',nb:'nb-NO'}[state.locale] ?? 'fr-FR');
+const number = {format: value => new Intl.NumberFormat(locale(),{maximumFractionDigits:4}).format(value)};
+const time = {format: value => new Intl.DateTimeFormat(locale(),{dateStyle:'medium',timeStyle:'short'}).format(value)};
+const spaName = item => item.defaultName ? tr('Jacuzzi maison') : item.name;
+const units = [['mg','mg'],['g','g'],['kg','kg'],['mL','mL'],['cL','cL'],['L','L'],['tsp','Cuillère à café (tsp)'],['tbsp','Cuillère à soupe (tbsp)']];
+const unitLabel = code => tr(({tsp:'c. à café',tbsp:'c. à soupe'})[code] ?? code);
+
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+const uid = () => globalThis.crypto?.randomUUID?.() ?? String(Date.now()) + Math.random().toString(36).slice(2);
+const spa = () => state.spas.find(item => item.id === state.active);
+const entries = () => state.journal.filter(entry => entry.spa === state.active);
+const records = () => Object.fromEntries(Object.keys(metrics).map(key => [key,entries().find(entry => entry.type === 'measure' && key in entry.values)]));
+const unit = key => metrics[key].unit ? ' ' + metrics[key].unit : '';
+const positive = value => Number.isFinite(value) && value > 0;
+
+function persist(message) {
+  try { localStorage.setItem(key, JSON.stringify(state)); storageAvailable = true; }
+  catch { storageAvailable = false; }
+  render();
+  $('#status').textContent = storageAvailable ? message : tr("Le navigateur bloque la sauvegarde. Tes changements restent visibles tant que cette page est ouverte.");
+}
+function numeric(name,label,value='', min='0',max='',required=true,step='any') {
+  return `<label class="field">${label}<input name="${name}" type="number" inputmode="decimal" step="${step}" min="${min}" ${max === '' ? '' : 'max="'+max+'"'} value="${escape(value)}" ${required?'required':''}></label>`;
+}
+function options(values,selected) {
+  return values.map(([value,label]) => `<option value="${escape(value)}" ${value===selected?'selected':''}>${escape(label)}</option>`).join('');
+}
+function dateText(date) { return time.format(new Date(date)); }
+function recordRow(entry) {
+  const detail = entry.type === 'measure'
+    ? Object.entries(entry.values).map(([key,value])=>`${tr(metrics[key].label)} ${number.format(value)}${unit(key)}`).join(' · ')
+    : `${escape(entry.name)} · ${number.format(entry.amount)} ${unitLabel(entry.unit)}`;
+  return `<div class="row"><div><h3>${entry.type === 'measure'?tr("Mesure"):tr("Ajout déclaré")}</h3><p class="sub">${detail}</p></div><small>${dateText(entry.date)}</small></div>`;
+}
+function journal(limit) {
+  const items = entries().slice(0,limit);
+  return items.length ? items.map(recordRow).join('') : `<p class="empty">${tr("Ton journal est vide. Enregistre une première mesure.")}</p>`;
+}
+function renderCheck() {
+  const last = entries().find(entry => entry.type === 'measure');
+  const interval = spa().checkInterval;
+  const elapsed = last ? Date.now() - new Date(last.date).getTime() : Infinity;
+  const date = last ? new Intl.DateTimeFormat(locale(),{dateStyle:'medium'}).format(new Date(last.date)) : '';
+  const status = $('#last-check');
+  const text = document.createElement('span');
+  text.textContent = last ? tr('Dernier contrôle') + ' · ' + date : tr('Aucun contrôle enregistré');
+  status.replaceChildren(text);
+  if (interval && elapsed >= interval * 86_400_000) {
+    const due = document.createElement('span');
+    due.className = 'check-due';
+    due.textContent = tr('Contrôle à faire');
+    status.append(due);
+  }
+}
+function dosePanel() {
+  if (!state.products.length) return `<section class="panel dose"><div class="panel-head"><h2>${tr("Calculer un dosage")}</h2></div><p class="muted">${tr("Ajoute un produit avec le dosage indiqué sur son étiquette. Le calcul utilisera le volume du jacuzzi.")}</p><button class="primary measure-action" data-action="product">${tr("Configurer un produit")}</button></section>`;
+  return `<section class="panel dose"><div class="panel-head"><h2>${tr("Calculer un dosage")}</h2></div>
+  <form id="dose-form" class="stack">
+    <label class="field">${tr("Produit")}<select name="product">${options(state.products.map(p=>[p.id,p.name]))}</select></label>
+    <div class="fields" id="dose-fields"></div>
+    <button class="primary">${tr("Calculer")}</button><div id="dose-result" class="result" aria-live="polite"></div>
+  </form></section>`;
+}
+function render() {
+  document.documentElement.lang = state.locale;
+  document.querySelectorAll('[data-i18n]').forEach(element => { element.textContent = tr(element.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(element => element.setAttribute('aria-label',tr(element.dataset.i18nAria)));
+  $('#language').value = state.locale;
+  $('#spa-title').textContent = spaName(spa());
+  renderCheck();
+  $('#spa-volume').textContent = number.format(spa().volume) + ' ' + tr('L d’eau');
+  $('#spa-switch').innerHTML = options(state.spas.map(item=>[item.id,spaName(item)]),state.active);
+  document.querySelectorAll('.tab').forEach(button => {
+    if (button.dataset.tab === tab) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+  const data = records();
+  const screens = {
+    home: () => `<div class="grid"><section class="panel"><div class="panel-head"><div><h2>${tr("Mesures de l’eau")}</h2><p class="sub muted">${tr("Dernier relevé de chaque paramètre")}</p></div></div>
+    <div class="metrics">${Object.entries(metrics).map(([key,metric])=>`<div class="metric"><div class="metric-title">${tr(metric.label)}</div><span class="metric-value">${data[key]?number.format(data[key].values[key]):'–'}</span><small>${data[key] ? (metric.unit || dateText(data[key].date)) : tr("À mesurer")}</small></div>`).join('')}</div>
+    <button class="primary measure-action" data-action="measure">${tr("+ Nouvelle mesure")}</button></section>${dosePanel()}</div>
+    <section class="panel journal"><div class="panel-head"><h2>${tr("Activité récente")}</h2><button class="text-btn" data-tab="journal">${tr("Voir le journal")}</button></div>${journal(3)}</section>`,
+    journal: () => `<section class="panel"><div class="panel-head"><h2>${tr("Journal")}</h2><button class="primary" data-action="measure">${tr("+ Mesure")}</button></div>${journal(Infinity)}</section>`,
+    products: () => `<section class="panel"><div class="panel-head"><h2>${tr("Mes produits")}</h2><button class="primary" data-action="product">${tr("+ Produit")}</button></div>
+    ${state.products.length ? state.products.map(p=>`<div class="row"><div><h3>${escape(p.name)}</h3><p class="sub muted">${tr(metrics[p.metric].label)} · ${p.direction==='up'?tr("Augmente"):tr("Diminue")} · ${number.format(p.amount)} ${unitLabel(p.unit)} / ${number.format(p.volume)} L</p></div><button class="secondary" data-action="product" data-id="${p.id}">${tr("Modifier")}</button></div>`).join('') : `<p class="empty">${tr("Ajoute tes produits en recopiant les instructions de leur étiquette.")}</p>`}</section>`,
+    spas: () => `<section class="panel"><div class="panel-head"><h2>${tr("Mes jacuzzis")}</h2><button class="primary" data-action="spa">${tr("+ Jacuzzi")}</button></div>
+    ${state.spas.map(item=>`<div class="row"><div><h3>${escape(spaName(item))}</h3><p class="sub muted">${number.format(item.volume)} L${item.id===state.active?' · ' + tr('Jacuzzi actif'):''}</p></div><button class="secondary" data-action="spa" data-id="${item.id}">${tr("Modifier")}</button></div>`).join('')}</section>`
+  };
+  $('#screen').innerHTML = screens[tab]();
+  if ($('#dose-form')) refreshDose();
+}
+function openEditor(title,fields,callback) {
+  $('#editor-title').textContent = title;
+  $('#editor-fields').innerHTML = fields;
+  submitEdit = callback;
+  $('#editor').showModal();
+}
+function editSpa(id) {
+  const item = state.spas.find(spa => spa.id === id);
+  openEditor(item?tr("Modifier le jacuzzi"):tr("Ajouter un jacuzzi"),`
+  <label class="field">${tr("Nom")}<input name="name" value="${escape(item ? spaName(item) : '')}" required maxlength="60"></label>
+  ${numeric('volume',tr("Volume d’eau réel (L)"),item?.volume,'0.01')}
+  ${numeric('checkInterval',tr('Rappeler un contrôle après (jours)'),item?.checkInterval,1,3650,false,'1')}
+  <small>${tr('Laisse vide pour désactiver le rappel.')}</small>`,form=>{
+    const name = form.get('name').trim();
+    if (!name) return tr("Saisis le nom du jacuzzi.");
+    const checkInterval = form.get('checkInterval') ? Number(form.get('checkInterval')) : null;
+    const volume = Number(form.get('volume'));
+    if (item) Object.assign(item,{name,volume,checkInterval,defaultName:Boolean(item.defaultName && name===spaName(item))});
+    else {
+      const id = uid();
+      state.spas.push({id,name,volume,checkInterval});
+      state.active = id;
+    }
+    persist(tr("Jacuzzi enregistré."));
+  });
+}
+function editProduct(id) {
+  const p = state.products.find(product => product.id === id);
+  openEditor(p?tr("Modifier le produit"):tr("Ajouter un produit"),`
+    <label class="field">${tr("Nom sur l’étiquette")}<input name="name" maxlength="80" value="${escape(p?.name)}" required></label>
+    <div class="fields"><label class="field">${tr("Paramètre")}<select name="metric">${options(Object.entries(metrics).map(([key,m])=>[key,tr(m.label)]),p?.metric)}</select></label>
+    <label class="field">${tr("Effet")}<select name="direction">${options([['up',tr("Augmente")],['down',tr("Diminue")]],p?.direction)}</select></label></div>
+    <div class="fields">${numeric('amount',tr("Quantité indiquée"),p?.amount,'0.0001')}
+    <label class="field">${tr("Unité")}<select name="unit">${options(units.map(([code,label])=>[code,tr(label)]),p?.unit ?? 'g')}</select></label>
+    ${numeric('volume',tr("Pour un volume de (L)"),p?.volume,'0.0001')}
+    ${numeric('delta',tr("Variation indiquée (ppm ou pH)"),p?.delta,'0.0001')}</div>
+    ${numeric('max',tr("Dose maximale par ajout pour le volume de référence, si indiquée"),p?.max,'0.0001','',false)}
+    <small>${tr("Unités à recopier telles qu’indiquées sur l’étiquette.")}</small>
+    <label class="field">${tr("Consignes de l’étiquette")} <span class="muted">${tr("Ex. circulation, délai avant une nouvelle mesure")}</span><textarea name="note" rows="2" maxlength="400">${escape(p?.note)}</textarea></label>
+    <label class="check"><input name="proportional" type="checkbox" required ${p?'checked':''}>${tr("L’étiquette indique un dosage proportionnel au volume et à la variation visée.")}</label>`,
+    form=>{
+      const name = form.get('name').trim();
+      if (!name) return tr("Saisis le nom du produit.");
+      const values = {name,metric:form.get('metric'),direction:form.get('direction'),unit:form.get('unit'),
+        amount:Number(form.get('amount')),volume:Number(form.get('volume')),delta:Number(form.get('delta')),
+        max:form.get('max') ? Number(form.get('max')) : null,note:form.get('note').trim()};
+      if (p) Object.assign(p,values);
+      else state.products.push({id:uid(),...values});
+      persist(tr("Produit enregistré."));
+    });
+}
+function editMeasure() {
+  openEditor(tr("Nouvelle mesure"), Object.entries(metrics).map(([key,m])=>numeric(key,tr(m.label)+(m.unit?' ('+m.unit+')':''),'','0',m.max,false)).join(''), form=>{
+    const values = Object.fromEntries(Object.keys(metrics).filter(key=>form.get(key)!=='').map(key=>[key,Number(form.get(key))]));
+    if (!Object.keys(values).length) return tr("Saisis au moins une mesure.");
+    state.journal.unshift({type:'measure',date:new Date().toISOString(),spa:state.active,values});
+    persist(tr("Mesure enregistrée."));
+  });
+}
+function refreshDose() {
+  const product = state.products.find(p=>p.id === $('#dose-form').elements.product.value);
+  const m = metrics[product.metric];
+  const latest = records()[product.metric];
+  const suffix = m.unit ? ' ('+m.unit+')' : '';
+  $('#dose-fields').innerHTML = numeric('current',tr("Mesure")+suffix,latest?.values[product.metric],'0',m.max)
+    + numeric('target',tr("Cible")+suffix,'','0',m.max);
+  $('#dose-result').replaceChildren();
+}
+function calculateDose(form) {
+  const data = new FormData(form);
+  const product = state.products.find(p=>p.id===data.get('product'));
+  const result = $('#dose-result');
+  const delta = (Number(data.get('target'))-Number(data.get('current')))*(product.direction==='up'?1:-1);
+  if (delta<=0) { result.textContent = delta===0?tr("La mesure est déjà à la cible."):tr("Ce produit agit dans le sens inverse de la correction demandée."); return; }
+  const volumeRatio = spa().volume / product.volume;
+  const amount = product.amount * volumeRatio * delta / product.delta;
+  if (!positive(amount) || amount < 0.0001) { result.textContent = tr("Quantité hors de la précision du calculateur."); return; }
+  if (product.max && amount > product.max*volumeRatio*(1+Number.EPSILON*4)) {
+    result.textContent = tr("Le calcul dépasse le maximum par ajout renseigné. Consulte les consignes de fractionnement du fabricant.");
+    return;
+  }
+  result.innerHTML = `<strong>≈ ${number.format(amount)} ${unitLabel(product.unit)}</strong><span class="sub">${tr("Estimation d’après l’étiquette saisie. Vérifie la mesure, la cible et les consignes du produit avant tout ajout.")}</span>
+  ${product.note?'<p class="notice">'+escape(product.note)+'</p>':''}
+  <button class="secondary measure-action" type="button" id="log-dose">${tr("Noter un ajout effectué")}</button>`;
+  $('#log-dose').onclick = () => openEditor(tr("Quantité réellement ajoutée"),numeric('amount',tr('Quantité') + ' ('+unitLabel(product.unit)+')','','0.0001'),entry=>{
+    state.journal.unshift({type:'dose',date:new Date().toISOString(),spa:state.active,name:product.name,unit:product.unit,amount:Number(entry.get('amount'))});
+    persist(tr("Ajout consigné dans le journal."));
+  });
+}
+$('#language').addEventListener('change',event => {
+  state.locale = event.target.value;
+  persist('');
+});
+window.addEventListener('focus',renderCheck);
+setInterval(renderCheck,60_000);
+$('#spa-switch').addEventListener('change',event=>{state.active = event.target.value;persist(tr("Jacuzzi sélectionné."));});
+document.addEventListener('click',event=>{
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.tab) { tab = button.dataset.tab; $('#status').textContent=''; render(); }
+  if (button.dataset.action==='spa') editSpa(button.dataset.id);
+  if (button.dataset.action==='product') editProduct(button.dataset.id);
+  if (button.dataset.action==='measure') editMeasure();
+});
+$('#cancel').onclick=()=>$('#editor').close();
+$('#editor-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const error = submitEdit(new FormData(event.target));
+  if (error) {
+    let message = $('#editor-error');
+    if (!message) {
+      message = document.createElement('p');
+      message.id = 'editor-error';
+      message.className = 'notice';
+      message.setAttribute('role','alert');
+      $('#editor-fields').append(message);
+    }
+    message.textContent=error;
+  } else $('#editor').close();
+});
+$('#screen').addEventListener('submit',event=>{
+  if (event.target.id==='dose-form') { event.preventDefault(); calculateDose(event.target); }
+});
+$('#screen').addEventListener('change',event=>{
+  if (event.target.form?.id==='dose-form' && event.target.name==='product') refreshDose();
+});
+$('#screen').addEventListener('input',event=>{
+  if (event.target.form?.id==='dose-form') $('#dose-result').replaceChildren();
+});
+render();
+if (!storageAvailable) $('#status').textContent = tr("Le stockage local est indisponible dans ce navigateur.");
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('./sw.js').catch(()=>{ $('#status').textContent=tr("Le cache hors ligne n’a pas pu être activé."); });
+}
+</script>
+</body>
+</html>
