@@ -117,8 +117,14 @@ const dictionary = {
   "Nouvelle mesure": ["New reading", "Ny måling"],
   "Saisis au moins une mesure.": ["Enter at least one reading.", "Legg inn minst én måling."],
   "Mesure enregistrée.": ["Reading saved.", "Måling lagret."],
-  "Cible": ["Target", "Målverdi"],
-  "La mesure est déjà à la cible.": ["The reading already matches the target.", "Målingen er allerede lik målverdien."],
+  "Fourchette cible": ["Target range", "Målområde"],
+  "Cible basse": ["Lower target", "Nedre målverdi"],
+  "Cible haute": ["Upper target", "Øvre målverdi"],
+  "Renseigne les deux bornes ou laisse les deux champs vides.": ["Enter both limits or leave both fields blank.", "Fyll ut begge grensene eller la begge feltene stå tomme."],
+  "La cible basse doit être inférieure ou égale à la cible haute.": ["The lower target must be less than or equal to the upper target.", "Nedre målverdi må være mindre enn eller lik øvre målverdi."],
+  "La cible de pH doit être comprise entre 0 et 14.": ["The pH target must be between 0 and 14.", "Målverdien for pH må være mellom 0 og 14."],
+  "La mesure est dans la fourchette cible. Aucun ajout nécessaire pour ce paramètre.": ["The reading is within the target range. No dose needed for this parameter.", "Målingen er innenfor målområdet. Ingen tilsetning er nødvendig for denne parameteren."],
+  "Borne haute limitée au maximum par ajout renseigné.": ["The upper dose is capped at your maximum per addition.", "Øvre dose er begrenset til maksimal mengde per tilsetning."],
   "Ce produit agit dans le sens inverse de la correction demandée.": ["This product moves the reading away from the target.", "Produktet endrer målingen i motsatt retning."],
   "Quantité hors de la précision du calculateur.": ["The amount is outside the calculator’s precision.", "Mengden er utenfor kalkulatorens presisjon."],
   "Le calcul dépasse le maximum par ajout renseigné. Consulte les consignes de fractionnement du fabricant.": ["The calculated amount exceeds your maximum per addition. Check the manufacturer’s instructions on splitting the dose.", "Beregningen overskrider maksimal mengde per tilsetning. Sjekk produsentens instrukser for å dele opp dosen."],
@@ -171,6 +177,9 @@ function options(values,selected) {
   return values.map(([value,label]) => `<option value="${escape(value)}" ${value===selected?'selected':''}>${escape(label)}</option>`).join('');
 }
 function dateText(date) { return time.format(new Date(date)); }
+function targetRangeLabel(product) {
+  return `${number.format(product.targetMin)}–${number.format(product.targetMax)}${unit(product.metric)}`;
+}
 function recordRow(entry) {
   const detail = entry.type === 'measure'
     ? Object.entries(entry.values).map(([key,value])=>`${tr(metrics[key].label)} ${number.format(value)}${unit(key)}`).join(' · ')
@@ -202,7 +211,7 @@ function dosePanel() {
   return `<section class="panel dose"><div class="panel-head"><h2>${tr("Calculer un dosage")}</h2></div>
   <form id="dose-form" class="stack">
     <label class="field">${tr("Produit")}<select name="product">${options(state.products.map(p=>[p.id,p.name]))}</select></label>
-    <div class="fields" id="dose-fields"></div>
+    <div class="stack" id="dose-fields"></div>
     <button class="primary">${tr("Calculer")}</button><div id="dose-result" class="result" aria-live="polite"></div>
   </form></section>`;
 }
@@ -227,7 +236,7 @@ function render() {
     <section class="panel journal"><div class="panel-head"><h2>${tr("Activité récente")}</h2><button class="text-btn" data-tab="journal">${tr("Voir le journal")}</button></div>${journal(3)}</section>`,
     journal: () => `<section class="panel"><div class="panel-head"><h2>${tr("Journal")}</h2><button class="primary" data-action="measure">${tr("+ Mesure")}</button></div>${journal(Infinity)}</section>`,
     products: () => `<section class="panel"><div class="panel-head"><h2>${tr("Mes produits")}</h2><button class="primary" data-action="product">${tr("+ Produit")}</button></div>
-    ${state.products.length ? state.products.map(p=>`<div class="row"><div><h3>${escape(p.name)}</h3><p class="sub muted">${tr(metrics[p.metric].label)} · ${p.direction==='up'?tr("Augmente"):tr("Diminue")} · ${number.format(p.amount)} ${unitLabel(p.unit)} / ${number.format(p.volume)} L</p></div><button class="secondary" data-action="product" data-id="${p.id}">${tr("Modifier")}</button></div>`).join('') : `<p class="empty">${tr("Ajoute tes produits en recopiant les instructions de leur étiquette.")}</p>`}</section>`,
+    ${state.products.length ? state.products.map(p=>`<div class="row"><div><h3>${escape(p.name)}</h3><p class="sub muted">${tr(metrics[p.metric].label)} · ${p.direction==='up'?tr("Augmente"):tr("Diminue")} · ${number.format(p.amount)} ${unitLabel(p.unit)} / ${number.format(p.volume)} L</p>${p.targetMin != null ? `<p class="sub">${tr('Fourchette cible')} · ${targetRangeLabel(p)}</p>` : ''}</div><button class="secondary" data-action="product" data-id="${p.id}">${tr("Modifier")}</button></div>`).join('') : `<p class="empty">${tr("Ajoute tes produits en recopiant les instructions de leur étiquette.")}</p>`}</section>`,
     spas: () => `<section class="panel"><div class="panel-head"><h2>${tr("Mes jacuzzis")}</h2><button class="primary" data-action="spa">${tr("+ Jacuzzi")}</button></div>
     ${state.spas.map(item=>`<div class="row"><div><h3>${escape(spaName(item))}</h3><p class="sub muted">${number.format(item.volume)} L${item.id===state.active?' · ' + tr('Jacuzzi actif'):''}</p></div><button class="secondary" data-action="spa" data-id="${item.id}">${tr("Modifier")}</button></div>`).join('')}</section>`
   };
@@ -266,6 +275,9 @@ function editProduct(id) {
     <label class="field">${tr("Nom sur l’étiquette")}<input name="name" maxlength="80" value="${escape(p?.name)}" required></label>
     <div class="fields"><label class="field">${tr("Paramètre")}<select name="metric">${options(Object.entries(metrics).map(([key,m])=>[key,tr(m.label)]),p?.metric)}</select></label>
     <label class="field">${tr("Effet")}<select name="direction">${options([['up',tr("Augmente")],['down',tr("Diminue")]],p?.direction)}</select></label></div>
+    <div class="fields">
+    ${numeric('targetMin',tr('Cible basse'),p?.targetMin,'0','',false)}
+    ${numeric('targetMax',tr('Cible haute'),p?.targetMax,'0','',false)}</div>
     <div class="fields">${numeric('amount',tr("Quantité indiquée"),p?.amount,'0.0001')}
     <label class="field">${tr("Unité")}<select name="unit">${options(units.map(([code,label])=>[code,tr(label)]),p?.unit ?? 'g')}</select></label>
     ${numeric('volume',tr("Pour un volume de (L)"),p?.volume,'0.0001')}
@@ -277,7 +289,13 @@ function editProduct(id) {
     form=>{
       const name = form.get('name').trim();
       if (!name) return tr("Saisis le nom du produit.");
-      const values = {name,metric:form.get('metric'),direction:form.get('direction'),unit:form.get('unit'),
+      const metric = form.get('metric');
+      const targetMin = form.get('targetMin') === '' ? null : Number(form.get('targetMin'));
+      const targetMax = form.get('targetMax') === '' ? null : Number(form.get('targetMax'));
+      if ((targetMin === null) !== (targetMax === null)) return tr('Renseigne les deux bornes ou laisse les deux champs vides.');
+      if (targetMin !== null && targetMin > targetMax) return tr('La cible basse doit être inférieure ou égale à la cible haute.');
+      if (metric === 'ph' && targetMax > 14) return tr('La cible de pH doit être comprise entre 0 et 14.');
+      const values = {name,metric,targetMin,targetMax,direction:form.get('direction'),unit:form.get('unit'),
         amount:Number(form.get('amount')),volume:Number(form.get('volume')),delta:Number(form.get('delta')),
         max:form.get('max') ? Number(form.get('max')) : null,note:form.get('note').trim()};
       if (p) Object.assign(p,values);
@@ -299,29 +317,58 @@ function refreshDose() {
   const latest = records()[product.metric];
   const suffix = m.unit ? ' ('+m.unit+')' : '';
   $('#dose-fields').innerHTML = numeric('current',tr("Mesure")+suffix,latest?.values[product.metric],'0',m.max)
-    + numeric('target',tr("Cible")+suffix,'','0',m.max);
+    + `<div class="fields">
+       ${numeric('targetMin',tr('Cible basse')+suffix,product.targetMin,'0',m.max)}
+       ${numeric('targetMax',tr('Cible haute')+suffix,product.targetMax,'0',m.max)}
+       </div>`;
   $('#dose-result').replaceChildren();
 }
 function calculateDose(form) {
   const data = new FormData(form);
   const product = state.products.find(p=>p.id===data.get('product'));
   const result = $('#dose-result');
-  const delta = (Number(data.get('target'))-Number(data.get('current')))*(product.direction==='up'?1:-1);
-  if (delta<=0) { result.textContent = delta===0?tr("La mesure est déjà à la cible."):tr("Ce produit agit dans le sens inverse de la correction demandée."); return; }
-  const volumeRatio = spa().volume / product.volume;
-  const amount = product.amount * volumeRatio * delta / product.delta;
-  if (!positive(amount) || amount < 0.0001) { result.textContent = tr("Quantité hors de la précision du calculateur."); return; }
-  if (product.max && amount > product.max*volumeRatio*(1+Number.EPSILON*4)) {
-    result.textContent = tr("Le calcul dépasse le maximum par ajout renseigné. Consulte les consignes de fractionnement du fabricant.");
+  const dose = doseRange(product,spa().volume,Number(data.get('current')),Number(data.get('targetMin')),Number(data.get('targetMax')));
+  if (dose.message) {
+    result.textContent = tr(dose.message);
     return;
   }
-  result.innerHTML = `<strong>≈ ${number.format(amount)} ${unitLabel(product.unit)}</strong><span class="sub">${tr("Estimation d’après l’étiquette saisie. Vérifie la mesure, la cible et les consignes du produit avant tout ajout.")}</span>
+  const amount = dose.low === dose.high ? number.format(dose.low) : `${number.format(dose.low)}–${number.format(dose.high)}`;
+  result.innerHTML = `<strong>≈ ${amount} ${unitLabel(product.unit)}</strong><span class="sub">${tr("Estimation d’après l’étiquette saisie. Vérifie la mesure, la cible et les consignes du produit avant tout ajout.")}</span>
+  ${dose.capped ? `<p class="notice">${tr('Borne haute limitée au maximum par ajout renseigné.')}</p>` : ''}
   ${product.note?'<p class="notice">'+escape(product.note)+'</p>':''}
   <button class="secondary measure-action" type="button" id="log-dose">${tr("Noter un ajout effectué")}</button>`;
   $('#log-dose').onclick = () => openEditor(tr("Quantité réellement ajoutée"),numeric('amount',tr('Quantité') + ' ('+unitLabel(product.unit)+')','','0.0001'),entry=>{
     state.journal.unshift({type:'dose',date:new Date().toISOString(),spa:state.active,name:product.name,unit:product.unit,amount:Number(entry.get('amount'))});
     persist(tr("Ajout consigné dans le journal."));
   });
+}
+function doseRange(product,volume,reading,targetMin,targetMax) {
+  if (targetMin > targetMax) return {message:'La cible basse doit être inférieure ou égale à la cible haute.'};
+  if (reading >= targetMin && reading <= targetMax) {
+    return {message:'La mesure est dans la fourchette cible. Aucun ajout nécessaire pour ce paramètre.'};
+  }
+  const below = reading < targetMin;
+  if (below !== (product.direction === 'up')) {
+    return {message:'Ce produit agit dans le sens inverse de la correction demandée.'};
+  }
+  const volumeRatio = volume / product.volume;
+  const factor = product.amount * volumeRatio / product.delta;
+  const nearest = below ? targetMin - reading : reading - targetMax;
+  const furthest = below ? targetMax - reading : reading - targetMin;
+  const minimum = Number((nearest * factor).toPrecision(14));
+  const maximum = Number((furthest * factor).toPrecision(14));
+  const cap = product.max ? Number((product.max * volumeRatio).toPrecision(14)) : Infinity;
+  if (minimum > cap) {
+    return {message:'Le calcul dépasse le maximum par ajout renseigné. Consulte les consignes de fractionnement du fabricant.'};
+  }
+  const capped = maximum > cap;
+  const scale = 10_000;
+  const low = Math.ceil(Number((minimum * scale).toPrecision(14))) / scale;
+  const high = Math.floor(Number((Math.min(maximum,cap) * scale).toPrecision(14))) / scale;
+  if (low > high || !positive(low) || !positive(high)) {
+    return {message:'Quantité hors de la précision du calculateur.'};
+  }
+  return {low,high,capped};
 }
 $('#language').addEventListener('change',event => {
   state.locale = event.target.value;
