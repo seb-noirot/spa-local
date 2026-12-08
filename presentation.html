@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f2e">
+  <meta name="description" content="Spa local, le carnet hors ligne pour les mesures, dosages et traitements de ton jacuzzi.">
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <title>Spa local — Carnet d’entretien pour jacuzzi</title>
+  <style>
+    :root{color-scheme:light;--ink:#193633;--dark:#102f2e;--green:#0b654f;--mint:#c8f4d4;--paper:#f3f8f5;--muted:#4b6660;--line:#d4e3dc;font-family:system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper)}
+    *{box-sizing:border-box}body{margin:0}a{color:inherit}a:focus-visible{outline:3px solid #44aa82;outline-offset:4px}
+    .wrap{width:min(1160px,calc(100% - 56px));margin-inline:auto}.site-head{background:var(--dark);color:white;border-bottom:1px solid #d1ffdf24}.head-content{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:760;font-size:21px;letter-spacing:-.04em;white-space:nowrap}.brand-mark{background:var(--mint);color:var(--dark);width:35px;height:35px;border-radius:10px;display:grid;place-items:center;font-size:24px}
+    .nav-link{font-size:15px;font-weight:650;text-decoration:none;padding:10px 0}.nav-link:hover{text-decoration:underline}
+    .hero{overflow:hidden;background:radial-gradient(ellipse at 84% 100%,#2f6858 0%,transparent 58%),var(--dark);color:white}.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(28px,6vw,90px);padding:clamp(47px,8vw,100px) 0}
+    .hero-copy{min-width:0}.hero h1{margin:0;font-size:clamp(46px,7.3vw,93px);line-height:.99;letter-spacing:-.075em;text-wrap:balance}.hero p{color:#d7ebe1;margin:20px 0 24px;font-size:clamp(17px,2.1vw,21px);line-height:1.52;max-width:36rem}
+    .cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-align:center;background:var(--mint);color:var(--dark);padding:11px 17px;border-radius:12px;font-weight:760;text-decoration:none}.cta:hover{background:#e1ffe8}
+    .preview{isolation:isolate;position:relative;min-width:0;border:1px solid #d5ffee39;border-radius:24px;background:#18453e;padding:20px;box-shadow:0 18px 50px #061c194d}.preview::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:repeating-radial-gradient(ellipse at 106% 98%,transparent 0 16px,#d3f9e626 18px 19px,transparent 21px 28px)}
+    .mock-head{display:flex;align-items:center;gap:9px;color:#d7eee2;font-size:14px;font-weight:700}.mock-head::before{content:"";border-radius:50%;width:8px;height:8px;background:#95eabb}.mock-title{color:white;font-size:clamp(25px,4vw,41px);letter-spacing:-.06em;font-weight:770;margin:7px 0 15px;line-height:1.08}
+    .mock-surface{display:grid;gap:11px;border-radius:15px;background:#f6fbf8;padding:15px;color:var(--ink)}.mock-surface>strong{letter-spacing:-.025em}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.metric{display:grid;gap:4px;background:#e2eee8;border-radius:10px;padding:9px 8px}.metric span{font-size:12px;font-weight:650;overflow-wrap:anywhere}.metric strong{font-size:clamp(20px,3vw,28px);letter-spacing:-.05em}.mock-row{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--muted)}.mock-tag{background:#d4eddd;color:#17493c;border-radius:6px;padding:3px 7px;font-weight:720}
+    .details{padding:clamp(44px,8vw,82px) 0}.details-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(24px,7vw,90px);align-items:start}.details h2,.privacy h2{font-size:clamp(33px,5vw,53px);letter-spacing:-.06em;line-height:1.06;margin:0;text-wrap:balance}
+    .details dl{margin:0;border-top:1px solid var(--line)}.details dl div{padding:15px 0;border-bottom:1px solid var(--line)}dt{font-size:19px;font-weight:750;letter-spacing:-.025em}dd{color:var(--muted);margin:5px 0 0;line-height:1.55}
+    .privacy{background:#dcf0e4;border-radius:22px;padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}.privacy p{line-height:1.6;margin:0;color:#30574b}
+    .site-foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:24px 0 32px;color:var(--muted);font-size:14px}.site-foot a{text-underline-offset:3px;font-weight:650}
+    @media(max-width:760px){.wrap{width:calc(100% - 34px)}.head-content{min-height:62px}.hero-grid,.details-grid,.privacy{grid-template-columns:1fr}.hero-grid{padding-top:35px;padding-bottom:39px}.hero h1{max-width:14ch}.hero p{margin:16px 0 20px}.preview{padding:15px}.details{padding:39px 0}.privacy{gap:12px}.site-foot{padding-bottom:max(27px,env(safe-area-inset-bottom))}}
+    @media(max-width:360px){.wrap{width:calc(100% - 28px)}.preview,.mock-surface{padding:11px}.metric{padding-inline:5px}.nav-link{font-size:14px}}
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap head-content">
+      <a class="brand" href="./presentation.html"><span class="brand-mark" aria-hidden="true">≋</span>Spa local</a>
+      <a class="nav-link" href="./" data-copy="open">Ouvrir le carnet</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 data-copy="title">Le carnet de ton jacuzzi</h1>
+          <p data-copy="intro">Suis les mesures de l’eau, calcule les doses à partir de tes produits et retrouve les traitements à faire.</p>
+          <a class="cta" href="./" data-copy="open">Ouvrir le carnet</a>
+        </div>
+        <div class="preview">
+          <div class="mock-head" data-copy="example">Aperçu avec des données fictives</div>
+          <div class="mock-title" data-copy="hotTub">Jacuzzi maison</div>
+          <div class="mock-surface">
+            <strong data-copy="readings">Mesures de l’eau</strong>
+            <div class="metrics">
+              <div class="metric"><span data-copy="alkalinity">Alcalinité</span><strong>90</strong></div>
+              <div class="metric"><span data-copy="chlorine">Chlore libre</span><strong>3</strong></div>
+              <div class="metric"><span>pH</span><strong data-copy="phValue">7,4</strong></div>
+            </div>
+            <div class="mock-row"><span data-copy="lastCheck">Dernier contrôle aujourd’hui</span><span class="mock-tag" data-copy="logged">Mesure enregistrée</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap details" aria-labelledby="details-title">
+      <div class="details-grid">
+        <h2 id="details-title" data-copy="details">Du relevé au prochain traitement</h2>
+        <dl>
+          <div><dt data-copy="logTitle">Relève et retrouve tes mesures</dt><dd data-copy="logText">pH, alcalinité et chlore libre dans un journal par jacuzzi, avec la date du dernier contrôle.</dd></div>
+          <div><dt data-copy="doseTitle">Calcule avec tes produits</dt><dd data-copy="doseText">Renseigne le dosage de l’étiquette et la fourchette cible. Le carnet tient compte du volume du bassin et du plafond par ajout si tu l’as indiqué.</dd></div>
+          <div><dt data-copy="scheduleTitle">Garde le fil des traitements</dt><dd data-copy="scheduleText">Note les baignades et les doses ajoutées. Configure un rappel dans le carnet après usage, après un délai, ou selon les deux règles.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="wrap privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title" data-copy="privacy">Tes données restent sur ton appareil</h2>
+      <p data-copy="privacyText">Le carnet fonctionne hors ligne après la première visite. Dans les paramètres, tu peux télécharger ou réimporter une sauvegarde JSON, avec ou sans historique.</p>
+    </section>
+  </main>
+  <footer class="wrap site-foot">
+    <span data-copy="languages">Interface en français, anglais et norvégien.</span>
+    <a href="https://github.com/seb-noirot/spa-local" data-copy="github">Code source et documentation sur GitHub</a>
+  </footer>
+  <script>
+    'use strict';
+    const copy = {
+      en: {
+        open:'Open the log', title:'Your hot tub log', intro:'Track water readings, calculate doses from your product labels and see which treatments are due.',
+        example:'Preview with sample data', hotTub:'Home hot tub', readings:'Water readings', alkalinity:'Alkalinity', chlorine:'Free chlorine', phValue:'7.4',
+        lastCheck:'Last check today', logged:'Reading saved', details:'From reading to next treatment',
+        logTitle:'Record and review your readings', logText:'Track pH, alkalinity and free chlorine in a log for each hot tub, with the date of the last check.',
+        doseTitle:'Calculate using your products', doseText:'Enter the dose from the label and your target range. The log uses the water volume and the maximum per addition if you supplied one.',
+        scheduleTitle:'Keep track of treatments', scheduleText:'Log hot tub sessions and doses. Set an in-app reminder after use, after a set interval, or both.',
+        privacy:'Your data stays on your device', privacyText:'The log works offline after the first visit. Download or import a JSON backup in settings, with or without your history.',
+        languages:'Available in French, English and Norwegian.', github:'Source code and documentation on GitHub'
+      },
+      nb: {
+        open:'Åpne loggen', title:'Loggen for ditt boblebad', intro:'Følg med på vannmålingene, beregn doser ut fra produktetikettene og se når det er tid for behandling.',
+        example:'Forhåndsvisning med eksempeldata', hotTub:'Boblebad hjemme', readings:'Vannmålinger', alkalinity:'Alkalitet', chlorine:'Fritt klor', phValue:'7,4',
+        lastCheck:'Siste kontroll i dag', logged:'Måling lagret', details:'Fra måling til neste behandling',
+        logTitle:'Registrer og finn igjen målingene', logText:'Før pH, alkalitet og fritt klor i en logg for hvert boblebad. Se også datoen for siste kontroll.',
+        doseTitle:'Beregn dosen for dine produkter', doseText:'Legg inn doseringen fra etiketten og ønsket målområde. Loggen tar hensyn til vannvolumet og eventuell maksimal dose per tilsetning.',
+        scheduleTitle:'Hold oversikt over behandlingene', scheduleText:'Registrer bading og tilsetninger. Sett en påminnelse i loggen etter bading, etter et intervall eller begge deler.',
+        privacy:'Dataene blir på enheten din', privacyText:'Loggen fungerer uten nett etter første besøk. I innstillingene kan du laste ned eller importere en JSON-sikkerhetskopi, med eller uten historikk.',
+        languages:'Tilgjengelig på fransk, engelsk og norsk.', github:'Kildekode og dokumentasjon på GitHub'
+      }
+    };
+    try {
+      const locale = JSON.parse(localStorage.getItem('spa-local-v1'))?.locale;
+      if (locale === 'en' || locale === 'nb') {
+        document.documentElement.lang = locale;
+        document.title = 'Spa local — ' + copy[locale].title;
+        document.querySelectorAll('[data-copy]').forEach(element=>{
+          element.textContent = copy[locale][element.dataset.copy];
+        });
+      }
+    } catch { /* French copy remains available without local storage. */ }
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    }
+  </script>
+</body>
+</html>

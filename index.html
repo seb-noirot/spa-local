@@ -75,6 +75,7 @@ try {
 let tab = 'home';
 let submitEdit;
 const dictionary = {
+  "À propos de Spa local": ["About Spa local", "Om Spa local"],
   "Paramètres": ["Settings", "Innstillinger"],
   "Retour au carnet": ["Back to log", "Tilbake til loggen"],
   "Choisir un fichier": ["Choose a file", "Velg en fil"],
@@ -417,7 +418,9 @@ function settingsScreen() {
         <button class="primary backup-action" type="submit" disabled>${tr('Importer')}</button>
       </div>
     </form>
-  </div></div>`;
+  </div>
+  <a class="settings-back" href="./presentation.html">${tr('À propos de Spa local')}</a>
+  </div>`;
 }
 
 function backupDocument(source,includeHistory) {

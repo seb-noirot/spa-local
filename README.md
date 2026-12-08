@@ -1,14 +1,52 @@
 # Spa local
 
-Maquette en HTML, CSS et JavaScript, sans dépendance ni serveur de données.
+**Le carnet d’entretien de ton jacuzzi, sur ton téléphone.** Relève les mesures de l’eau, calcule des doses à partir des étiquettes de tes produits et retrouve ce qui est à faire pour chaque bassin.
 
-- Aperçu rapide : ouvre `index.html` dans un navigateur.
-- Mode PWA : sers le dossier en HTTPS ou sur localhost. Le service worker met les fichiers en cache lors de la première visite. Pour Vercel, importe depuis GitHub le dossier contenant ces fichiers comme site statique, sans commande de build.
-- Les profils, les produits et le journal restent dans le stockage local du navigateur. Effacer les données du site les supprime.
-- Le calculateur utilise uniquement les règles de dosage proportionnelles saisies depuis les étiquettes. Le profil initial contient seulement un nom et un volume de 1 500 L.
-- L’interface est disponible en français, en anglais et en norvégien. Le choix de langue est enregistré sur cet appareil.
-- Le dernier contrôle est daté d’après la dernière mesure du jacuzzi sélectionné. Dans les réglages du jacuzzi, renseigne un nombre de jours pour faire apparaître « Contrôle à faire » à l’échéance dans l’app.
-- Choisis pour chaque produit l’unité figurant sur l’étiquette, notamment la cuillère à café (tsp) ou la cuillère à soupe (tbsp). La même unité est utilisée lors du calcul et dans le journal.
-- Enregistre une cible basse et une cible haute dans la fiche du produit. Le calculateur préremplit ces bornes, les compare à la dernière mesure et estime une fourchette de dosage. Le plafond par ajout saisi sur la fiche peut limiter ou bloquer le résultat.
-- Dans **Paramètres**, via la roue dentée, exporte un fichier JSON de format `spa-local-backup`, version 1, avec ou sans historique. **Ajouter** conserve les réglages locaux pour les éléments déjà présents et évite les doublons dans le journal. **Remplacer** reprend les réglages du fichier et, si tu coches l’historique, son journal. Sans historique importé, les relevés locaux sont conservés pour les jacuzzis que tu gardes.
-- Les traitements peuvent utiliser une dose fixe ou une dose proportionnelle au nombre de baigneurs. Saisis la règle de l’étiquette et, si elle la prévoit, une dose d’entretien sans baignade. Les rappels dans l’app peuvent combiner une échéance après chaque baignade et un délai maximal depuis le dernier ajout déclaré pour ce produit et ce jacuzzi.
+[**Ouvrir l’application**](https://spa-local.vercel.app/) · [Voir la présentation](https://spa-local.vercel.app/presentation.html)
+
+Spa local est une PWA sans compte. Les réglages et le journal restent dans le navigateur. L’app est disponible en français, anglais et norvégien et fonctionne hors ligne après mise en cache.
+
+## Utilisation
+
+| Pour | Où aller |
+| --- | --- |
+| Enregistrer le volume et la fréquence de contrôle de chaque bassin | **Jacuzzis** |
+| Relever le pH, l’alcalinité et le chlore libre | **Aujourd’hui → Nouvelle mesure** |
+| Configurer un correcteur avec une plage cible, une dose et un plafond par ajout | **Produits → Selon une mesure** |
+| Configurer un traitement à dose fixe ou selon le nombre de baigneurs | **Produits → Règle de dosage** |
+| Déclarer une baignade ou retrouver un traitement à faire | **Aujourd’hui → Traitements et baignades** |
+| Relire les mesures, les baignades et les quantités ajoutées par bassin | **Journal** |
+| Changer de langue ou transférer une sauvegarde JSON | **Paramètres**, via la roue dentée |
+
+Les formules reprennent les règles que tu saisis depuis l’étiquette du produit. Une cible peut produire une fourchette de dose, et le plafond renseigné peut la limiter ou bloquer le résultat. Pour un traitement après baignade, le carnet peut combiner la fréquence après usage avec un délai maximal depuis le dernier ajout déclaré. Ces rappels s’affichent dans l’app.
+
+## Sauvegardes
+
+Dans **Paramètres**, exporte un fichier JSON avec ou sans historique. À l’import, l’app affiche un résumé du fichier avant de l’appliquer.
+
+- **Ajouter** préserve tes réglages pour les éléments déjà présents et évite de réimporter les mêmes entrées du journal.
+- **Remplacer** reprend les réglages du fichier après confirmation. Avec l’historique coché, il reprend aussi le journal du fichier. Sans historique importé, il conserve le journal local des jacuzzis présents dans le fichier.
+
+Le format porte l’identifiant `spa-local-backup` et un numéro de version. Effacer les données du site efface la copie locale, alors garde le fichier de sauvegarde séparément.
+
+## Développement
+
+Le site utilise HTML, CSS et JavaScript natif. Il n’y a ni dépendances à installer ni commande de build.
+
+```bash
+git clone https://github.com/seb-noirot/spa-local.git
+cd spa-local
+python3 -m http.server 8000
+```
+
+Ouvre [localhost:8000](http://localhost:8000) pour utiliser l’app et [la présentation](http://localhost:8000/presentation.html) pour voir la page publique. Le service worker fonctionne sur localhost et sur un hébergement HTTPS.
+
+| Fichier | Rôle |
+| --- | --- |
+| `index.html` | Carnet, calcul des doses, historique, traductions et sauvegardes |
+| `presentation.html` | Page publique et aperçu illustratif du carnet |
+| `manifest.webmanifest` | Installation de la PWA |
+| `sw.js` | Précache et ouverture hors ligne |
+| `AGENTS.md` | Règles de maintenance et vérifications pour les mises à jour assistées par IA |
+
+Le déploiement Vercel sert ces fichiers statiques. La production est aujourd’hui publiée directement sur Vercel après le commit GitHub.
